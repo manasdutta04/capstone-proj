@@ -1,0 +1,74 @@
+[
+ {
+  "doc_id": "ZPOL-RF-01",
+  "text": "Refunds for wrong or missing items are approved within 24 hours of delivery when the issue is reported in the app."
+ },
+ {
+  "doc_id": "ZPOL-RF-02",
+  "text": "An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days."
+ },
+ {
+  "doc_id": "ZPOL-RF-03",
+  "text": "An order cancelled after preparation has started receives a refund of at most 50 percent of the food value."
+ },
+ {
+  "doc_id": "ZPOL-DL-01",
+  "text": "If delivery exceeds the promised arrival time by more than 30 minutes, a delay credit of INR 75 is added to the wallet."
+ },
+ {
+  "doc_id": "ZPOL-DL-02",
+  "text": "If the rider cannot be reached for 10 minutes, support re-assigns the order to a new rider and informs the customer."
+ },
+ {
+  "doc_id": "ZPOL-PY-01",
+  "text": "When money is debited but the order is not placed, the amount is automatically reversed within 3 working days."
+ },
+ {
+  "doc_id": "ZPOL-PY-02",
+  "text": "Cash on delivery is not available for orders above INR 3,000."
+ },
+ {
+  "doc_id": "ZPOL-AC-01",
+  "text": "An account deletion request is completed within 30 days; only invoices required by law are retained."
+ },
+ {
+  "doc_id": "ZPOL-AC-02",
+  "text": "Changing the registered phone number requires an OTP sent to both the old and the new number."
+ },
+ {
+  "doc_id": "ZPOL-QL-01",
+  "text": "Food quality complaints must be raised within 2 hours of delivery with a written description of the problem."
+ },
+ {
+  "doc_id": "ZPOL-QL-02",
+  "text": "Customers with a declared allergy can flag it at checkout; the restaurant is notified but cross-contact cannot be guaranteed."
+ },
+ {
+  "doc_id": "ZPOL-PR-01",
+  "text": "Only one promo code can be applied to an order; stacking codes is not allowed."
+ },
+ {
+  "doc_id": "ZPOL-PR-02",
+  "text": "Gold members get free delivery on orders above INR 199 within 5 km of the restaurant."
+ },
+ {
+  "doc_id": "ZPOL-SF-01",
+  "text": "Contactless delivery leaves the bag at the door and the rider shares a photo of the drop point inside the app."
+ },
+ {
+  "doc_id": "ZPOL-SF-02",
+  "text": "For orders placed after 11 pm, riders may call to confirm the address before pickup for safety reasons."
+ },
+ {
+  "doc_id": "ZPOL-GC-04",
+  "text": "Gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash."
+ },
+ {
+  "doc_id": "ZPOL-RP-07",
+  "text": "Restaurant partners dispute a cancellation by submitting form ZF-330 within 48 hours of the cancellation."
+ },
+ {
+  "doc_id": "ZPOL-RP-09",
+  "text": "Restaurant partners are paid out every Tuesday for orders completed in the previous week."
+ }
+]

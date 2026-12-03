@@ -1,0 +1,241 @@
+restaurant_id,cuisine,rating,avg_prep_min,price_tier
+1,Desserts,3.9,21.8,2
+2,South Indian,4.1,22.5,1
+3,North Indian,4.8,27.3,1
+4,Biryani,3.7,12.5,2
+5,Chinese,4.4,19.3,3
+6,Chinese,4.5,19.2,3
+7,North Indian,4.3,13.2,2
+8,Chinese,4.5,28.1,2
+9,Biryani,3.9,15.1,2
+10,Chinese,3.8,14.3,1
+11,Pizza,4.5,19.3,2
+12,Pizza,4.4,23.2,3
+13,Pizza,4.7,15.0,1
+14,Desserts,4.2,15.0,1
+15,Pizza,4.7,20.5,2
+16,South Indian,4.0,10.9,3
+17,Desserts,3.7,14.1,2
+18,Biryani,3.3,13.8,3
+19,North Indian,3.7,15.8,3
+20,South Indian,4.4,17.3,2
+21,North Indian,3.5,27.2,2
+22,Desserts,3.9,22.5,1
+23,Pizza,4.9,18.1,1
+24,Desserts,4.4,16.9,3
+25,South Indian,4.8,22.4,2
+26,Biryani,3.7,20.1,1
+27,Biryani,3.1,22.5,1
+28,Pizza,4.7,24.9,1
+29,North Indian,3.5,13.0,2
+30,Biryani,4.1,6.7,3
+31,Biryani,4.2,17.9,1
+32,Pizza,3.7,18.4,2
+33,Biryani,4.7,19.4,1
+34,Chinese,4.7,15.0,3
+35,Chinese,4.3,16.8,3
+36,Chinese,4.1,20.8,2
+37,North Indian,4.2,21.1,2
+38,South Indian,3.7,24.7,3
+39,North Indian,4.0,7.2,1
+40,South Indian,4.1,9.8,3
+41,Desserts,3.8,25.3,3
+42,Biryani,4.4,21.0,3
+43,North Indian,3.5,22.0,3
+44,Chinese,3.9,16.6,2
+45,South Indian,3.2,15.6,2
+46,Biryani,4.3,19.0,2
+47,Pizza,4.4,13.3,1
+48,North Indian,4.3,10.3,3
+49,Chinese,5.0,12.4,1
+50,Chinese,4.5,18.6,1
+51,Desserts,3.7,21.2,3
+52,Chinese,5.0,26.3,3
+53,North Indian,3.7,19.9,1
+54,South Indian,4.4,20.4,3
+55,Chinese,4.4,26.4,3
+56,Biryani,3.7,14.1,2
+57,South Indian,4.7,13.2,2
+58,Chinese,4.2,15.3,1
+59,Biryani,4.3,17.5,1
+60,South Indian,3.8,28.1,1
+61,Desserts,4.6,16.3,1
+62,South Indian,3.8,24.5,1
+63,Desserts,3.4,15.6,1
+64,Desserts,4.7,20.5,1
+65,Desserts,3.9,21.4,2
+66,Pizza,4.1,20.7,2
+67,Biryani,4.9,21.8,2
+68,Biryani,4.6,14.6,2
+69,South Indian,4.4,25.3,2
+70,Chinese,4.5,22.9,3
+71,Chinese,3.8,14.5,2
+72,Desserts,4.4,20.5,2
+73,Pizza,4.5,12.6,3
+74,Biryani,4.4,18.5,1
+75,Biryani,4.0,12.1,2
+76,Chinese,2.6,21.6,2
+77,Chinese,4.3,32.8,2
+78,Desserts,4.1,25.4,2
+79,North Indian,4.0,21.7,3
+80,South Indian,4.4,13.5,2
+81,Chinese,4.2,19.9,2
+82,Pizza,4.2,23.9,2
+83,Chinese,3.5,17.6,2
+84,South Indian,3.5,18.6,1
+85,North Indian,4.2,9.5,1
+86,South Indian,4.1,13.7,3
+87,North Indian,4.2,8.8,2
+88,Pizza,4.2,27.6,1
+89,Chinese,4.3,20.4,1
+90,South Indian,4.1,21.6,1
+91,Biryani,4.2,17.0,2
+92,Chinese,4.2,10.7,2
+93,Chinese,4.5,18.9,1
+94,Biryani,3.9,14.8,1
+95,Biryani,4.4,13.2,3
+96,South Indian,4.4,18.3,1
+97,North Indian,4.1,18.5,3
+98,Pizza,3.9,17.1,1
+99,Desserts,4.2,14.1,2
+100,Biryani,4.4,13.1,2
+101,Chinese,3.7,18.0,2
+102,Biryani,4.1,24.1,2
+103,North Indian,4.1,10.0,1
+104,Chinese,3.8,14.7,3
+105,Chinese,3.9,17.2,2
+106,Chinese,3.5,17.2,3
+107,Pizza,3.7,15.0,3
+108,Chinese,3.5,27.6,2
+109,Desserts,3.9,20.0,3
+110,Chinese,3.9,13.1,3
+111,North Indian,3.9,8.6,2
+112,Pizza,4.2,17.1,2
+113,Pizza,4.0,25.4,2
+114,Biryani,3.8,19.0,2
+115,Desserts,3.8,6.4,2
+116,Chinese,3.6,11.1,2
+117,Pizza,4.0,18.6,1
+118,North Indian,4.0,23.3,1
+119,North Indian,4.7,18.7,2
+120,Pizza,4.7,18.7,1
+121,Desserts,4.7,23.4,2
+122,Biryani,4.9,24.3,3
+123,Pizza,3.6,14.6,1
+124,South Indian,4.4,20.2,3
+125,Pizza,4.4,13.2,1
+126,Chinese,4.3,12.6,2
+127,South Indian,5.0,20.9,1
+128,North Indian,5.0,10.9,2
+129,South Indian,4.5,18.8,2
+130,Desserts,4.4,19.6,3
+131,Chinese,3.7,22.3,1
+132,Desserts,3.7,12.2,2
+133,Chinese,4.4,19.9,3
+134,North Indian,4.1,17.4,2
+135,South Indian,3.6,25.4,1
+136,Chinese,4.1,14.3,3
+137,Pizza,4.2,12.4,1
+138,Pizza,4.5,20.5,1
+139,Pizza,4.1,13.7,1
+140,South Indian,4.0,11.5,2
+141,Chinese,4.1,22.6,3
+142,Biryani,4.2,20.2,3
+143,Biryani,3.6,6.0,2
+144,Chinese,4.4,13.4,3
+145,South Indian,5.0,12.5,3
+146,Pizza,4.4,21.2,2
+147,Biryani,3.5,25.4,2
+148,Desserts,4.1,28.3,3
+149,Desserts,3.4,21.5,2
+150,Desserts,3.4,12.5,1
+151,Desserts,4.4,12.3,3
+152,Biryani,4.1,13.2,1
+153,South Indian,3.8,20.4,2
+154,North Indian,3.3,24.3,3
+155,North Indian,3.6,8.4,2
+156,Desserts,4.2,21.0,2
+157,South Indian,4.1,22.6,2
+158,North Indian,4.4,19.6,1
+159,North Indian,4.7,34.2,2
+160,South Indian,4.0,20.7,2
+161,Desserts,4.3,18.2,2
+162,South Indian,4.0,21.1,2
+163,North Indian,3.9,15.3,3
+164,Pizza,4.0,12.5,2
+165,North Indian,4.5,20.1,2
+166,Chinese,3.7,23.8,3
+167,North Indian,4.6,16.8,2
+168,North Indian,4.7,22.6,1
+169,Chinese,4.1,16.1,2
+170,North Indian,4.2,26.2,3
+171,Desserts,3.5,19.1,3
+172,Biryani,5.0,20.7,1
+173,Desserts,4.5,21.8,2
+174,Chinese,4.2,11.2,1
+175,Biryani,4.1,17.1,2
+176,Biryani,4.3,27.2,2
+177,Chinese,3.8,18.2,1
+178,Biryani,4.2,25.0,3
+179,Biryani,3.7,22.4,2
+180,Desserts,4.3,8.9,1
+181,South Indian,3.8,21.5,2
+182,Desserts,4.5,12.6,1
+183,South Indian,4.1,19.3,1
+184,South Indian,4.2,15.9,2
+185,South Indian,5.0,18.1,2
+186,Desserts,4.4,17.6,2
+187,South Indian,4.2,19.2,1
+188,Pizza,4.1,15.8,1
+189,Biryani,3.7,11.2,2
+190,Biryani,4.5,13.0,2
+191,North Indian,4.7,22.6,3
+192,Biryani,4.1,26.6,3
+193,North Indian,4.8,19.2,3
+194,Biryani,4.1,22.2,1
+195,Pizza,3.4,22.9,3
+196,Desserts,3.8,11.2,3
+197,Desserts,3.7,8.6,1
+198,South Indian,4.0,17.7,1
+199,Pizza,4.4,8.5,1
+200,Biryani,3.7,16.6,2
+201,Pizza,4.1,10.6,3
+202,Pizza,4.2,14.9,1
+203,Chinese,3.8,14.2,3
+204,North Indian,3.7,20.6,1
+205,Pizza,4.1,14.8,2
+206,Biryani,4.4,12.3,1
+207,North Indian,3.9,18.2,2
+208,Chinese,3.8,32.8,1
+209,North Indian,4.0,20.5,2
+210,Pizza,4.2,8.3,1
+211,Chinese,3.9,18.5,2
+212,North Indian,4.0,30.9,3
+213,South Indian,4.0,18.8,1
+214,Biryani,3.7,24.4,3
+215,Biryani,4.0,23.6,2
+216,Desserts,3.9,23.9,1
+217,Chinese,4.7,23.3,1
+218,Biryani,3.9,19.4,1
+219,Desserts,4.3,17.1,1
+220,South Indian,4.3,16.6,3
+221,North Indian,3.7,18.6,1
+222,Biryani,3.6,20.1,2
+223,Biryani,3.9,11.6,2
+224,Chinese,4.4,16.6,2
+225,Biryani,3.9,17.8,2
+226,Pizza,3.8,18.5,1
+227,Pizza,2.9,16.5,1
+228,North Indian,3.9,22.0,2
+229,Chinese,4.2,17.5,3
+230,South Indian,4.3,16.1,2
+231,Chinese,4.3,11.8,1
+232,North Indian,4.0,14.1,3
+233,Chinese,4.0,19.1,1
+234,North Indian,4.4,18.6,2
+235,Desserts,4.0,7.8,3
+236,Biryani,3.2,22.6,2
+237,Chinese,4.5,14.5,1
+238,South Indian,3.7,13.5,1
+239,Desserts,4.7,23.6,2
+240,Biryani,4.8,23.8,3

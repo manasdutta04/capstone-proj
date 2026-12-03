@@ -1,0 +1,66 @@
+[
+ {
+  "question": "I never received the paneer roll I paid for, can I get compensated?",
+  "expected_doc_id": "ZPOL-RF-01"
+ },
+ {
+  "question": "How long until my cancelled order's money comes back?",
+  "expected_doc_id": "ZPOL-RF-02"
+ },
+ {
+  "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+  "expected_doc_id": "ZPOL-RF-03"
+ },
+ {
+  "question": "My food came 40 minutes later than promised, do I get anything?",
+  "expected_doc_id": "ZPOL-DL-01"
+ },
+ {
+  "question": "The delivery partner is not picking up calls",
+  "expected_doc_id": "ZPOL-DL-02"
+ },
+ {
+  "question": "UPI debited my bank but there is no order in the app",
+  "expected_doc_id": "ZPOL-PY-01"
+ },
+ {
+  "question": "Can I pay cash for a 4,500 rupee party order?",
+  "expected_doc_id": "ZPOL-PY-02"
+ },
+ {
+  "question": "I want all my personal data erased",
+  "expected_doc_id": "ZPOL-AC-01"
+ },
+ {
+  "question": "How can I change the mobile number linked to my profile?",
+  "expected_doc_id": "ZPOL-AC-02"
+ },
+ {
+  "question": "The dal was spoiled, until when can I complain?",
+  "expected_doc_id": "ZPOL-QL-01"
+ },
+ {
+  "question": "I am allergic to peanuts, can the kitchen be told?",
+  "expected_doc_id": "ZPOL-QL-02"
+ },
+ {
+  "question": "I have two coupon codes, can both be applied to one order?",
+  "expected_doc_id": "ZPOL-PR-01"
+ },
+ {
+  "question": "What does ZPOL-GC-04 say?",
+  "expected_doc_id": "ZPOL-GC-04"
+ },
+ {
+  "question": "Which form is used for ZF-330 disputes?",
+  "expected_doc_id": "ZPOL-RP-07"
+ },
+ {
+  "question": "On which weekday do partners receive payouts?",
+  "expected_doc_id": "ZPOL-RP-09"
+ },
+ {
+  "question": "Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?",
+  "expected_doc_id": "ZPOL-PR-02"
+ }
+]
