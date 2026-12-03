@@ -16,6 +16,29 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+## Reproducing the results
+
+Run everything from the repository root, in this order. Every script fixes its random seeds to 42 (the data generator keeps its own seed 2026) and rewrites its outputs, so a re-run gives identical files.
+
+| # | Command | One-line result it prints |
+|---|---|---|
+| 1 | `python data/generate_data.py` | `orders.csv rows: 12400 \| unique order_id: 12000 \| duplicates: 400` |
+| 2 | `PYTHONPATH=. python scripts/partA_clean_and_audit.py` | `cleaned rows: 11960 (all validation assertions passed)` |
+| 3 | `PYTHONPATH=. python scripts/partB_eta.py` | `chosen: lasso {'alpha': 0.01} (run R05); test RMSE 5.571, MAE 4.153, R2 0.8573; 62.2% below baseline` |
+
+Step 3 takes a little over a minute on a laptop CPU (most of it is the randomised XGBoost search).
+
+## Repository layout
+
+```
+data/          generate_data.py, the generated raw files, and the train/test splits
+src/           importable modules: cleaning, audit statistics, features, evaluation, reporting
+scripts/       one runnable script per stage of the system
+reports/       Markdown reports written by the scripts
+experiments/   experiment_log.csv (every tuned configuration, one FINAL row with test metrics)
+models/        saved pipelines
+```
+
 ## Data
 
 Generate the data from the repository root (deterministic, seed 2026):
