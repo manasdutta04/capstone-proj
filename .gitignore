@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Runtime artefacts that are rebuilt, not committed
+chroma_store/
+logs/
+
+# Notebooks and plots are not part of the deliverable
+*.ipynb
+.ipynb_checkpoints/
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+
+# Local secrets
+.env
