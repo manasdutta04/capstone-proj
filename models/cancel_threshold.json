@@ -1,0 +1,10 @@
+{
+  "threshold": 0.13,
+  "model": "(a) logistic regression, default",
+  "model_file": "models/cancel_pipeline.joblib",
+  "model_sha256": "2a0f890362148763ffc6ff1832a13240a1c7df26b198070171c7bc8080e825b3",
+  "cost_false_negative_inr": 120,
+  "cost_false_positive_inr": 15,
+  "chosen_on": "out-of-fold predicted probabilities on the training set (StratifiedKFold, 5 folds, shuffle, random_state=42)",
+  "oof_cost_per_1000_orders_inr": 5668.896
+}
