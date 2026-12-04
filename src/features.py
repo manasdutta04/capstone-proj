@@ -76,26 +76,31 @@ def build_features(df, freq_counts):
     return out[FEATURES].set_index(df.index)
 
 
-def make_preprocessor(linear):
+def make_preprocessor(linear, scale=True, extra_numeric=()):
     """Impute, scale numeric features and one-hot encode categoricals.
 
     Linear-family models drop the first level of each categorical so the design matrix
-    with an intercept is full rank; tree models keep every level.
+    with an intercept is full rank; tree models keep every level. `scale=False` keeps
+    numeric features in their original units (useful for readable tree rules), and
+    `extra_numeric` adds columns beyond the standard feature list.
     """
-    numeric = Pipeline([("impute", SimpleImputer(strategy="median")), ("scale", StandardScaler())])
+    steps = [("impute", SimpleImputer(strategy="median"))]
+    if scale:
+        steps.append(("scale", StandardScaler()))
+    numeric = Pipeline(steps)
     onehot = OneHotEncoder(drop="first" if linear else None, handle_unknown="ignore", sparse_output=False)
     categorical = Pipeline([("impute", SimpleImputer(strategy="most_frequent")), ("onehot", onehot)])
     return ColumnTransformer([
-        ("num", numeric, NUMERIC_FEATURES),
+        ("num", numeric, NUMERIC_FEATURES + list(extra_numeric)),
         ("cat", categorical, CATEGORICAL_FEATURES),
     ], verbose_feature_names_out=False)
 
 
-def make_pipeline(estimator, freq_counts, linear):
+def make_pipeline(estimator, freq_counts, linear, scale=True):
     """build_features -> preprocessing -> estimator, as one scikit-learn pipeline."""
     return Pipeline([
         ("features", FunctionTransformer(build_features, kw_args={"freq_counts": freq_counts})),
-        ("preprocess", make_preprocessor(linear)),
+        ("preprocess", make_preprocessor(linear, scale=scale)),
         ("model", estimator),
     ])
 
