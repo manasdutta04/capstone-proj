@@ -6,7 +6,7 @@ All data is synthetic and produced by `data/generate_data.py` (seed 2026). No re
 
 ## Environment
 
-- Python 3.13 (Apple Silicon macOS), virtual environment in `.venv/`
+- Python 3.13 (Apple Silicon macOS), virtual environment in `.venv/`; PyTorch is the standard CPU build
 - Exact library versions are pinned in `requirements.txt`
 - On macOS, XGBoost needs the OpenMP runtime: `brew install libomp`
 
@@ -25,19 +25,34 @@ Run everything from the repository root, in this order. Every script fixes its r
 | 1 | `python data/generate_data.py` | `orders.csv rows: 12400 \| unique order_id: 12000 \| duplicates: 400` |
 | 2 | `PYTHONPATH=. python scripts/partA_clean_and_audit.py` | `cleaned rows: 11960 (all validation assertions passed)` |
 | 3 | `PYTHONPATH=. python scripts/partB_eta.py` | `chosen: lasso {'alpha': 0.01} (run R05); test RMSE 5.571, MAE 4.153, R2 0.8573; 62.2% below baseline` |
+| 4 | `PYTHONPATH=. python scripts/partB_cancel.py` | `test cost per 1,000 orders: 5330.3 INR at 0.13 vs 7274.2 INR at 0.50` |
+| 5 | `PYTHONPATH=. python scripts/partB_neural.py` | `trained 21 epochs; best validation PR-AUC 0.2556 at epoch 13` |
+| 6 | `PYTHONPATH=. python scripts/partC_customer_intelligence.py` | `recommender sparsity 0.9179; held-out RMSE global mean 1.1751, item-based 1.0055` |
 
-Step 3 takes a little over a minute on a laptop CPU (most of it is the randomised XGBoost search).
+Step 3 takes a little over a minute on a laptop CPU (most of it is the randomised XGBoost search); the others finish in seconds. Step 5 reads the fitted preprocessing from the model saved by step 4, so run them in order.
 
 ## Repository layout
 
 ```
 data/          generate_data.py, the generated raw files, and the train/test splits
-src/           importable modules: cleaning, audit statistics, features, evaluation, reporting
+src/           importable modules: cleaning, audit statistics, features, evaluation, classification,
+               neural network, segmentation, anomaly detection, recommender, reporting
 scripts/       one runnable script per stage of the system
 reports/       Markdown reports written by the scripts
 experiments/   experiment_log.csv (every tuned configuration, one FINAL row with test metrics)
-models/        saved pipelines
+models/        saved pipelines, the cancellation threshold and the neural-network weights
 ```
+
+## Results at a glance
+
+| Model | Held-out result |
+|---|---|
+| Delivery-time estimate (Lasso) | test RMSE 5.57 min vs 14.75 for the training-mean baseline (62% lower) |
+| Cancellation risk (logistic regression, threshold 0.13 chosen by cost) | test PR-AUC 0.328; INR 5,330 per 1,000 orders vs 7,274 at the default 0.5 threshold |
+| Neural-network challenger (PyTorch, 64-32) | test PR-AUC 0.270, INR 5,600 per 1,000 orders: not served |
+| Customer segments (K-Means) | 3 segments; elbow and Dunn index agree |
+| Abnormal baskets | z-score rule F1 1.00, isolation forest F1 0.975 |
+| Item-based recommender | held-out RMSE 1.006 vs 1.175 for the global mean |
 
 ## Data
 
