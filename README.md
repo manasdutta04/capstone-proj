@@ -42,8 +42,49 @@ Run everything from the repository root, in this order. Every script fixes its r
 | 6 | `PYTHONPATH=. python scripts/partC_customer_intelligence.py` | `recommender sparsity 0.9179; held-out RMSE global mean 1.1751, item-based 1.0055` |
 | 7 | `PYTHONPATH=. python scripts/partD_build_index.py` | `collection 'help_center' in chroma_store/ holds 18 documents` |
 | 8 | `PYTHONPATH=. python scripts/partD_support_assistant.py` | `LLM calls: cache 262, groq 0, stub 0` (with the committed cache; best retriever hybrid + cross-encoder, refusal threshold 0.30) |
+| 9 | `PYTHONPATH=. python tests/api_checks.py` | `ALL API CHECKS PASSED` |
+| 10 | `PYTHONPATH=. python -m mlops.pipeline_gates` | `ALL GATES PASSED` (exit status 0) |
+| 11 | `PYTHONPATH=. python scripts/partE_serving_report.py` | `drift: max PSI test 0.0031; shifted distance_km PSI 4.8945` |
+| 12 | `PYTHONPATH=. python scripts/partE_verification_log.py` | `verification log written to docs/verification_log.md` (needs Docker running) |
 
 Step 3 takes a little over a minute on a laptop CPU (most of it is the randomised XGBoost search); the others finish in seconds. Step 5 reads the fitted preprocessing from the model saved by step 4, so run them in order. Steps 7 and 8 download the two small Hugging Face models on first use; step 8 needs no API key because every language-model response is cached.
+
+## Running the API
+
+For a new engineer, after the setup above and steps 1 to 7 (so the models and the Chroma store exist):
+
+```bash
+PYTHONPATH=. uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+FastAPI serves its interactive schema at the `/docs` path of the running server. A quick check:
+
+```bash
+curl -s http://localhost:8000/health
+```
+
+```bash
+curl -s -X POST http://localhost:8000/predict/cancel-risk -H 'Content-Type: application/json' -d '{"restaurant_id": 17, "order_ts": "2026-03-14 19:30", "city": "Pune", "items": 3, "order_value_inr": 640, "distance_km": 4.2, "rider_load": 2, "weather": "rain", "payment_mode": "cod", "promo_used": 0}'
+```
+
+| Endpoint | Returns |
+|---|---|
+| `GET /`, `GET /health`, `GET /info` | welcome message; `{"status": "ok"}`; model names, versions, feature lists and live metrics |
+| `POST /predict/eta` | `eta_minutes`, `model_version` |
+| `POST /predict/cancel-risk` | `cancel_probability`, `flag` (threshold 0.13), `threshold`, `model_version` |
+| `POST /support/ask` | `answer`, `refused`, `sources`, `guardrails` |
+
+With Docker (Docker Engine was available and used for this project; the image installs the CPU build of PyTorch):
+
+```bash
+docker build -t order-intelligence-api .
+```
+
+```bash
+docker run -p 8000:8000 order-intelligence-api
+```
+
+Every prediction is logged as one JSON line to `logs/predictions.jsonl` (git-ignored, no request bodies or identifiers).
 
 ## Repository layout
 
@@ -54,6 +95,10 @@ src/           importable modules: cleaning, audit statistics, features, evaluat
 app/           support assistant: language-model client, triage, retrieval, answers, judge
 guardrails/    input guard (prompt injection, harmful content) and output guard (personal data, links)
 prompts/       prompt templates: triage (zero-shot, few-shot), grounded answer, judge rubric, injection check
+mlops/         release gates, monitoring (counters, gauge, latency) and drift detection (KS, PSI)
+tests/         api_checks.py: end-to-end API checks with FastAPI's test client
+docs/          verification log, model cards, decision records and risk register
+Dockerfile     slim Python image serving the API with Uvicorn on port 8000
 scripts/       one runnable script per stage of the system
 reports/       Markdown reports written by the scripts
 experiments/   experiment_log.csv (every tuned configuration, one FINAL row with test metrics),
@@ -77,6 +122,9 @@ models/        saved pipelines, the cancellation threshold, the neural-network w
 | Refusal guardrail (threshold 0.30) | 16/16 golden answered, 5/8 out-of-scope refused |
 | Prompt-injection guard (keywords + model) | recall 1.00, precision 0.91 on 20 prompts |
 | Answer quality (LLM judge) | mean accuracy 4.19 / 5, groundedness 5.00 / 5 |
+| API vs offline predictions | identical within 1e-9 on five test orders; P99 latency of a few milliseconds in the endpoint (timings vary between runs) |
+| Drift | no input drifts on the test set; the shifted copy shows significant drift in distance (PSI 4.89) and weather (0.23) |
+| Fairness by city (cancel flag) | selection ratio 0.66, below 0.80 and flagged; small per-city samples |
 
 ## Data
 
