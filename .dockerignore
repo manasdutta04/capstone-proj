@@ -1,0 +1,17 @@
+# Local environment and secrets
+.venv/
+venv/
+.env
+
+# Version control and editor files
+.git/
+.gitignore
+.vscode/
+.idea/
+.DS_Store
+
+# Runtime artefacts rebuilt or written by the service
+chroma_store/
+logs/
+__pycache__/
+*.py[cod]
