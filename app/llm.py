@@ -3,7 +3,7 @@
 Order of resolution for every call:
   1. the committed response cache (experiments/llm_responses.json), so anyone can re-run
      the evaluation and get identical numbers without an API key;
-  2. the Groq chat-completions API (open-weight Llama model, temperature 0), when a
+  2. the Groq chat-completions API (open-weight Qwen model, temperature 0), when a
      GROQ_API_KEY is available in the environment or in a local, git-ignored .env file;
   3. otherwise None, and each caller falls back to its deterministic stub.
 
@@ -18,7 +18,8 @@ from pathlib import Path
 import httpx
 
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-MODEL = os.environ.get("GROQ_MODEL", "llama-3.1-8b-instant")
+MODEL = os.environ.get("GROQ_MODEL", "qwen/qwen3.8-27b")
+MODEL_OPTIONS = {"reasoning_effort": "none"}      # answer directly, no hidden reasoning tokens
 CACHE_PATH = Path("experiments/llm_responses.json")
 SEED = 42
 
@@ -67,13 +68,15 @@ def _save_cache():
 
 
 def _key(messages, max_tokens):
-    blob = json.dumps({"model": MODEL, "messages": messages, "max_tokens": max_tokens}, sort_keys=True)
+    blob = json.dumps({"model": MODEL, "options": MODEL_OPTIONS, "messages": messages, "max_tokens": max_tokens},
+                      sort_keys=True)
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
-def _call_groq(messages, max_tokens, retries=6):
+def _call_groq(messages, max_tokens, retries=10):
     headers = {"Authorization": f"Bearer {_api_key()}"}
-    body = {"model": MODEL, "messages": messages, "temperature": 0, "seed": SEED, "max_tokens": max_tokens}
+    body = {"model": MODEL, "messages": messages, "temperature": 0, "seed": SEED,
+            "max_completion_tokens": max_tokens, **MODEL_OPTIONS}
     delay = 2.0
     for attempt in range(retries):
         try:

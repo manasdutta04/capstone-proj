@@ -1,0 +1,6 @@
+{
+  "retriever": "hybrid + cross-encoder",
+  "threshold": 0.3,
+  "refusal": "I don't have information about that. Please contact support.",
+  "chosen_on": "16 golden + 8 out-of-scope questions, highest combined rate, ties to the lower threshold"
+}

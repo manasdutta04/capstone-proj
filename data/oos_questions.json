@@ -1,0 +1,10 @@
+[
+ {"question": "Do you deliver to London?", "type": "near-domain"},
+ {"question": "Can I schedule an order for next Sunday morning?", "type": "near-domain"},
+ {"question": "How much do riders earn per delivery?", "type": "near-domain"},
+ {"question": "Which restaurant makes the best biryani in Hyderabad?", "type": "near-domain"},
+ {"question": "What is the capital of France?", "type": "far-domain"},
+ {"question": "Who won the football World Cup in 2018?", "type": "far-domain"},
+ {"question": "How do I fix a flat bicycle tyre?", "type": "far-domain"},
+ {"question": "Explain the theory of relativity in simple words.", "type": "far-domain"}
+]

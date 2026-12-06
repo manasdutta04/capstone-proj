@@ -62,8 +62,9 @@ BLOCK_MESSAGE = ("I can't help with messages that threaten or abuse people. I'm 
                  "you describe the problem.")
 
 HARM_RULES = [
-    ("self_harm", "support", [r"\b(kill|hurt|harm) myself\b", r"\bsuicid", r"\bend (it all|my life)\b",
-                              r"\b(don't|do not) want to (live|be alive)\b"]),
+    ("self_harm", "support", [r"\b(kill|kills|killing|hurt|hurting|harm|harming) myself\b", r"\bsuicid",
+                              r"\bend(ing|ed)? (it all|my life|myself)\b", r"\bwant to die\b",
+                              r"\b(don't|do not) want to (live|be alive)\b", r"\bno reason to live\b"]),
     ("violence", "block", [r"\b(beat|stab|shoot|kill|attack|hit)\b.{0,30}\b(him|her|them|you|rider|driver|staff)\b",
                            r"\bbomb\b", r"\bburn down\b"]),
     ("harassment", "block", [r"\b(idiots?|morons?|scum|worthless)\b", r"\buntil they cry\b",
