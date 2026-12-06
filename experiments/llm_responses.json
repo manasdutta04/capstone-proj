@@ -1024,6 +1024,11 @@
   "purpose": "triage",
   "response": "{\"category\": \"wrong_item\"}"
  },
+ "f0454850ed93d59183b71d0df9c56e5c277206b7794a5bcfd3be9d5bf8a7a389": {
+  "model": "qwen/qwen3.8-27b",
+  "purpose": "rag_answer",
+  "response": "Gift cards are valid for 12 months from the date of purchase [ZPOL-GC-04]."
+ },
  "f3f6106434310bfc7c83a5ba7943ef80b4453b622cc524dd99d168480729f890": {
   "model": "qwen/qwen3.8-27b",
   "purpose": "triage",
