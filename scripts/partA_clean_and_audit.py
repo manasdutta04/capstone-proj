@@ -141,6 +141,31 @@ def build_report(log_df, fences, train, test, fill, merge_counts, cw, late, late
         "median, mode, skewness, correlation and test statistic below is learned on the training set only. "
         "The test files are written out but never read by this script.")
 
+    weather_gap = cw["mean_delivery_min"].unstack("weather")
+    heavy_extra = (weather_gap["heavy_rain"] - weather_gap["clear"])
+    cancel_by_weather = cw.groupby(level="weather").apply(
+        lambda g: (g["cancel_rate"] * g["orders"]).sum() / g["orders"].sum())
+    rates = t3["cancel_rates"]
+    s.append("## Key findings")
+    s.append("\n".join([
+        f"- **Data quality:** {int(log_df.loc[0, 'rows']) - int(log_df.loc[4, 'rows']):,} of "
+        f"{int(log_df.loc[0, 'rows']):,} raw rows were removed (400 duplicates, 40 impossible values), leaving "
+        f"{int(log_df.loc[4, 'rows']):,} orders. The most widespread defect was inconsistency (two date formats, "
+        f"{defects['city_variants']:,} badly written city names, {defects['value_as_text']:,} values stored as text), "
+        "which breaks joins and parsing silently if it is not fixed first.",
+        f"- **Weather is the biggest operational driver after distance:** heavy rain adds "
+        f"{heavy_extra.min():.1f} to {heavy_extra.max():.1f} minutes over clear weather in every city, and the "
+        f"cancellation rate in heavy rain ({cancel_by_weather['heavy_rain']:.1%}) is about "
+        f"{cancel_by_weather['heavy_rain'] / cancel_by_weather['clear']:.1f} times the clear-weather rate.",
+        "- **City does not matter for delivery time:** the Kruskal-Wallis test finds no difference between cities "
+        f"(p = {p_fmt(t2['p_value'])}), so one model can serve all five cities.",
+        f"- **Cash on delivery is the clearest cancellation signal:** {rates['cod']:.1%} of cash orders are "
+        f"cancelled against {rates.drop('cod').min():.1%} to {rates.drop('cod').max():.1%} for prepaid modes "
+        f"(chi-square p = {p_fmt(t3['p_value'])}).",
+        f"- **The average order takes {ci['mean']:.1f} minutes** (95% CI {ci['low']:.1f} to {ci['high']:.1f}), but "
+        f"about {late.mean():.0f} percent of orders take longer than an hour, so the average alone hides a long tail.",
+    ]))
+
     s.append("## 1. Cleaning log")
     s.append("Missing cells are counted across `distance_km`, `prep_time_min`, `rider_load` and `weather`.")
     s.append(md_table(log_df.rename(columns={"missing_cells": "missing cells"})))
@@ -189,6 +214,17 @@ def build_report(log_df, fences, train, test, fill, merge_counts, cw, late, late
     cw_tbl = cw.reset_index()
     s.append("**Mean delivery time, order count and cancellation rate by city and weather** (pandas groupby/agg):")
     s.append(md_table(cw_tbl, digits=3))
+    rain_extra = weather_gap["rain"] - weather_gap["clear"]
+    s.append(
+        f"Reading the table across rather than down tells the story. Within any one city, rain adds "
+        f"{rain_extra.min():.1f} to {rain_extra.max():.1f} minutes and heavy rain {heavy_extra.min():.1f} to "
+        f"{heavy_extra.max():.1f} minutes to the average delivery, while the clear-weather averages of the five "
+        f"cities sit within {weather_gap['clear'].max() - weather_gap['clear'].min():.1f} minutes of each other. "
+        "Cancellations behave the same way: the rate roughly doubles or triples in heavy rain in every city, "
+        "which fits the intuition that customers give up on orders that are visibly struggling. The heavy-rain "
+        f"cells are the smallest ({int(cw.xs('heavy_rain', level='weather')['orders'].min())} to "
+        f"{int(cw.xs('heavy_rain', level='weather')['orders'].max())} orders), so their cancellation rates are the "
+        "least precise numbers in the table.")
     late_tbl = pd.DataFrame({"city": CITIES, "% orders > 60 min (pandas)": late.to_numpy(),
                              "% orders > 60 min (NumPy)": late_np})
     s.append("**Share of orders delivered in more than 60 minutes, by city:**")
@@ -340,6 +376,26 @@ def build_report(log_df, fences, train, test, fill, merge_counts, cw, late, late
         "it does not (and adding an unnecessary weather buffer to estimates); a **Type II error** would be "
         "concluding there is no rain effect when there really is one (and showing customers estimates that "
         "are too optimistic on rainy days).")
+
+    s.append("## 7. What this audit means for the models")
+    s.append("\n".join([
+        "- **Split first, learn statistics second.** Every fence, median and test above comes from the training "
+        "set, and the modelling pipelines repeat this discipline by imputing inside cross-validation, so the test "
+        "orders stay a fair stand-in for future orders.",
+        "- **Distance and weather must be features; city is optional.** Distance is the strongest single "
+        f"correlate of delivery time (r = {corr['pearson_r'].iloc[0]:.2f}) and rain shifts every city by a similar "
+        "amount, while the city test found nothing; the models therefore include weather and a distance-by-rain "
+        "interaction, and keep city only as a weak one-hot input.",
+        f"- **Missing distance is a real risk.** {fill['distance_km']} km is a reasonable median fill, but because "
+        "distance drives delivery time, an order with an unknown distance will get a poor estimate; the serving API "
+        "therefore requires a distance rather than imputing it silently.",
+        "- **Do not trust order value at face value.** Its skewness (above 10) comes from the injected extreme "
+        "baskets, which are kept on purpose for anomaly detection; any model or rule that uses means and standard "
+        "deviations of order value will be pulled by them.",
+        "- **Cash on delivery deserves attention in the cancellation model,** with the caveat from test 3 that the "
+        "association is not proof of cause, so the business response should be a confirmation step, not a penalty "
+        "for paying in cash.",
+    ]))
     return s
 
 
