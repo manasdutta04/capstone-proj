@@ -272,6 +272,30 @@ def build_report(R):
          "same `build_features` design as the delivery-time model (leak-free features, `drop=\"first\"` one-hot "
          "for logistic regression, full one-hot for trees)."]
 
+    saving = R["at_half"]["cost_per_1000"] - R["at_thr"]["cost_per_1000"]
+    readable = {"rider_load": "rider load", "distance_km": "distance", "order_value_inr": "order value",
+                "payment_mode_cod": "cash on delivery", "promo_used": "promo use", "items": "basket size"}
+    top4 = ", ".join(readable.get(f, f) for f in R["shap_global"].index[:4])
+    s.append("## Key findings")
+    s.append("\n".join([
+        f"- **Accuracy would be misleading:** a model that never predicts a cancellation is {R['dummy_acc']:.1%} "
+        f"accurate and useless, so models are compared on precision-recall AUC, where doing nothing scores "
+        f"{R['noskill_pr']:.3f}. The chosen model reaches {R['test_rank']['pr_auc']:.3f} on the test set, about "
+        f"{R['test_rank']['pr_auc'] / R['noskill_pr']:.0f} times that.",
+        f"- **Leakage would have faked success:** two after-the-fact columns push ROC-AUC to "
+        f"{R['leaky']['roc_auc']:.3f}; without them the honest figure is {R['test_rank']['roc_auc']:.3f}.",
+        f"- **Plain logistic regression is enough:** the chosen model ({R['chosen'][4:]}) has the best "
+        "cross-validated PR-AUC, but "
+        f"all five approaches are within about one fold standard deviation, so the extra complexity of resampling "
+        "or tree ensembles buys nothing measurable here.",
+        f"- **The threshold matters more than the model:** moving the cut-off from 0.5 to the cost-optimal "
+        f"{R['thr']:.2f} saves about INR {saving:,.0f} per 1,000 orders and raises recall from "
+        f"{R['at_half']['recall']:.0%} to {R['at_thr']['recall']:.0%}.",
+        f"- **What drives risk:** the four strongest SHAP features are {top4}. These are the same order-time "
+        "signals that split the pruned decision tree and, for cash payment, the association found in the data "
+        "audit.",
+    ]))
+
     s.append("## 1. Framing and class imbalance")
     s.append("The positive class is **`cancelled = 1`**: the order is cancelled before delivery. A missed "
              f"cancellation (false negative) costs INR {COST_FN} (a wasted rider dispatch); a false flag (false "
@@ -427,6 +451,21 @@ def build_report(R):
     ])))
     s.append("As with the delivery-time model, the pickle file must only ever be loaded from this repository's own "
              "training run, never from an untrusted source.")
+
+    flagged = (R["at_thr"]["tp"] + R["at_thr"]["fp"]) / sum(R["at_thr"][k] for k in ("tp", "fp", "tn", "fn"))
+    s.append("## 9. How operations should use the model")
+    s.append("\n".join([
+        f"- **Expect about {flagged:.0%} of orders to be flagged,** and roughly one in "
+        f"{1 / R['at_thr']['precision']:.0f} flagged orders to actually cancel. The response should therefore be "
+        "cheap and friendly, such as an automatic confirmation message, never something that inconveniences the "
+        "customer.",
+        "- **Do not punish cash payment.** Cash on delivery raises the predicted risk, but the data only show an "
+        "association; refusing cash or adding fees would hit customers who may have no other way to pay.",
+        "- **Re-derive the threshold when costs change.** 0.13 is right only for INR 120 per wasted dispatch and "
+        "INR 15 per call; if either figure moves, re-run the sweep rather than guessing a new cut-off.",
+        "- **Next signals to add:** the customer's own past cancellation rate and the rider's live distance to the "
+        "restaurant are both known at order time and are likely to add more than any change of algorithm.",
+    ]))
     return s
 
 
