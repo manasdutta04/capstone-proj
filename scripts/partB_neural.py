@@ -104,6 +104,19 @@ def build_report(n_in, linear, batchnorm, counted, hist, best_epoch, diff, nn_th
          "model: the `features` and `preprocess` steps of the saved `models/cancel_pipeline.joblib` (fitted on "
          "the training set) transform `data/train.csv` and `data/test.csv` into dense arrays."]
 
+    s2, nn = comp.iloc[0], comp.iloc[1]
+    s.append("## Key findings")
+    s.append("\n".join([
+        f"- **The network is built exactly as specified** ({counted:,} parameters, batch normalisation before each "
+        "ReLU, He initialisation) and trains cleanly: validation PR-AUC climbs for about a dozen epochs, then "
+        f"plateaus, and early stopping keeps the epoch-{best_epoch} weights.",
+        f"- **It does not beat the logistic regression:** test PR-AUC {nn['test PR-AUC']:.3f} against "
+        f"{s2['test PR-AUC']:.3f}, and INR {nn['cost INR per 1,000 orders']:,.0f} against "
+        f"{s2['cost INR per 1,000 orders']:,.0f} per 1,000 orders at each model's cost-optimal threshold.",
+        "- **Recommendation: keep serving the logistic regression.** It is more accurate here, explainable, tiny, "
+        "and needs no deep-learning dependency at serving time.",
+    ]))
+
     s.append("## 1. Architecture")
     s.append(f"`src/neural.py::CancelMLP` subclasses `nn.Module`: {n_in} inputs -> Linear({n_in}, {h1}) -> "
              f"BatchNorm1d({h1}) -> ReLU -> Linear({h1}, {h2}) -> BatchNorm1d({h2}) -> ReLU -> Linear({h2}, 1). "
@@ -172,6 +185,20 @@ def build_report(n_in, linear, batchnorm, counted, hist, best_epoch, diff, nn_th
             "payment, basket value, promo), which a linear model captures fully. The logistic model is also "
             "readable coefficient by coefficient for operations staff, trains in seconds, and serves with "
             "scikit-learn alone, without a PyTorch dependency in the container.")
+    gap = hist["train_loss"].iloc[-1] / hist["train_loss"].iloc[best_epoch - 1]
+    s.append("## 6. Why the network lost, and when it might not")
+    s.append("\n".join([
+        f"- **Overfitting starts early.** Training loss keeps falling after epoch {best_epoch} (to {gap:.0%} of its "
+        "value at the best epoch) while validation PR-AUC drifts down: with about 500 cancellations in the "
+        f"training part, {counted:,} parameters are enough to start memorising noise.",
+        "- **There is no structure left for it to find.** The cancellation signal in this data is close to additive "
+        "in a handful of order-time inputs, which is exactly what logistic regression models; a network's "
+        "advantage is learning interactions and non-linear shapes, and the tree models found none worth having "
+        "either.",
+        "- **When to revisit it:** with far more data (millions of orders), with rich inputs such as the customer's "
+        "order history, free-text notes or live rider tracks, or as one member of an ensemble. Until then the "
+        "simpler model is the honest choice.",
+    ]))
     return s
 
 
