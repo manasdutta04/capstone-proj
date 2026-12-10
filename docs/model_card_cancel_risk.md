@@ -49,6 +49,13 @@ The selection ratio (0.66) is below the 0.80 rule of thumb; each city has only 2
 - The threshold depends on the two cost figures; if the cost of a wasted dispatch or of a call changes, the threshold must be re-derived from the sweep.
 - Probabilities come from a model trained on synthetic data over four months and must be recalibrated on live data.
 
+## Monitoring after release
+
+- **Flag rate:** the gauge in `mlops/monitoring.py` tracks the share of the last 100 predictions that were flagged; on the test set about 13 percent of orders are flagged, so a sustained move far from that level means the inputs or the model have changed.
+- **Inputs:** weekly PSI and KS drift checks on the order-time inputs, with the same retraining rule as the delivery-time model.
+- **Outcome and fairness:** monthly recall, precision and cost per 1,000 orders on settled orders, and the per-city selection and true-positive rates, computed in the order database because the prediction log holds no identifiers.
+- **Threshold:** re-derived from the cost sweep whenever the cost of a wasted dispatch (INR 120) or of a confirmation call (INR 15) changes.
+
 ## Ethical considerations
 
 - Cash on delivery raises the predicted risk. Cash users may include customers without cards or bank access, so a flag must never lead to blocking cash payment or to worse service for these customers; the permitted action is a courtesy confirmation.

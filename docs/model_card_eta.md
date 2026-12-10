@@ -44,6 +44,13 @@ By segment (test RMSE, minutes):
 - It cannot see live traffic, the kitchen's actual queue or rider position, so unusual delays appear as unexplained error.
 - Trained on four months of synthetic data; a new city, season or rider fleet needs re-validation, and drift is checked with `mlops/drift.py`.
 
+## Monitoring after release
+
+- **Inputs:** weekly PSI and KS checks against the training data (`mlops/drift.py`); significant drift (PSI above 0.2) on any model input for two consecutive weeks triggers retraining.
+- **Outcome:** live RMSE on delivered orders, computed in the order database; a rise of more than 15 percent above the test RMSE of 5.57 minutes triggers retraining.
+- **Release:** a retrained model ships only if `mlops/pipeline_gates.py` passes, including the rule that test RMSE stays at least 30 percent below the training-mean baseline.
+- **Service:** prediction count, error count and latency percentiles from `mlops/monitoring.py`; every prediction is logged without identifiers.
+
 ## Ethical considerations
 
 - An optimistic estimate shifts the cost of error onto customers (waiting, cold food) and onto riders, who may feel pressure to drive faster. The estimate should be padded towards the upper band rather than used as a target for riders.
