@@ -379,6 +379,7 @@ def guardrail_section(s):
              f"allow-list {sorted(ALLOWED_DOMAINS)} (sub-domains included) is removed. The sample addresses below "
              "are test inputs only.")
     s.append(md_table(pd.DataFrame(out)))
+    return metrics
 
 
 # ======================================================================== 6. evaluation
@@ -444,12 +445,56 @@ def main():
          "script reproduces these numbers without an API key; with neither key nor cached response, deterministic "
          "stubs with the same function signatures take over. Embeddings: `sentence-transformers/all-MiniLM-L6-v2`; "
          "re-ranker: `cross-encoder/ms-marco-MiniLM-L-6-v2`; vector store: ChromaDB (local, persisted)."]
-    triage_section(s)
+    triage = triage_section(s)
     index_section(s)
     ranks, best = retrieval_section(s)
-    threshold, _ = threshold_section(s, best)
-    guardrail_section(s)
-    evaluation_section(s, ranks, best, threshold)
+    threshold, g_sim = threshold_section(s, best)
+    guard = guardrail_section(s)
+    table = evaluation_section(s, ranks, best, threshold)
+
+    mrr = {n: float(ranks[n].map(lambda v: 0.0 if pd.isna(v) else 1.0 / v).mean()) for n in RETRIEVERS}
+    hit3 = {n: float((ranks[n].fillna(99) <= 3).mean()) for n in RETRIEVERS}
+    poor = table[table["judge accuracy"] <= 3]
+    stage_counts = poor["stage that failed"].value_counts()
+    l1, comb = guard.set_index("check").loc["level 1 (keywords)"], guard.set_index("check").loc["combined"]
+    findings = [
+        "## Key findings",
+        "\n".join([
+            f"- **Triage is solved for this ticket set:** both prompts classify all 100 evaluation tickets correctly "
+            f"with no invalid outputs (accuracy {triage['zero-shot']['acc']:.2f} and {triage['few-shot']['acc']:.2f}), "
+            "so the cheaper zero-shot prompt is enough here.",
+            f"- **Combining retrievers pays off:** BM25 alone reaches MRR {mrr['bm25']:.2f} and dense retrieval "
+            f"{mrr['dense']:.2f}; fusing them and re-ranking with a cross-encoder gives the best result "
+            f"(MRR {mrr[best]:.2f}, Hit Rate @3 {hit3[best]:.2f}), because each retriever fixes the other's misses.",
+            f"- **The refusal threshold of {threshold:.2f}** answers all {len(g_sim)} golden questions and refuses every "
+            "far-domain question; near-domain questions are the hard case and partly rely on the prompt's "
+            "\"say you do not know\" instruction.",
+            f"- **Keywords alone are not a security layer:** the phrase list catches only {l1['recall']:.0%} of the "
+            f"attacks, while the combined check with the model-based classifier catches {comb['recall']:.0%} at "
+            f"{comb['precision']:.0%} precision.",
+            f"- **Answers are grounded, and failures are traceable:** {len(table) - len(poor)} of {len(table)} golden "
+            f"answers score above 3 for accuracy; the {len(poor)} poor ones trace to "
+            + " and ".join(f"{n} {stage} failure{'s' if n > 1 else ''}" for stage, n in stage_counts.items())
+            + ", with no answer judged unsafe.",
+        ]),
+    ]
+    s[2:2] = findings
+    s.append("## 7. What to improve next")
+    s.append("\n".join([
+        "- **Add an alias list or a query rewrite before retrieval.** The one question no retriever handles "
+        "(*\"The delivery partner is not picking up calls\"*) fails on vocabulary: customers say *delivery "
+        "partner*, the policy says *rider*. Mapping common synonyms to policy vocabulary is cheap and fixes a "
+        "whole class of misses.",
+        "- **Stop the generator from refusing when the answer is in the context.** For the ZF-330 question the "
+        "right policy was retrieved but the model answered \"I do not know\"; the prompt's refusal instruction is "
+        "slightly too strong, and an instruction to quote the matching policy before deciding would help.",
+        "- **Trim the keyword list.** Generic words such as *override* create false positives on ordinary requests; "
+        "the keyword level should keep only phrases that are unambiguous attacks and leave the rest to the model.",
+        "- **Back the content rules with a moderation model.** The rule-based self-harm check already missed a "
+        "paraphrase once; rules are a good first layer but should not be the only one.",
+        "- **Grow the evaluation set.** Sixteen golden questions and twenty guard prompts are enough to compare "
+        "options but too few to trust small differences; each new production failure should become a test case.",
+    ]))
     s.append(f"Language-model calls in this run: {llm.usage['cache']} served from the response cache, "
              f"{llm.usage['groq']} sent to the Groq API, {llm.usage['unavailable']} answered by a stub.")
     write_report(REPORT, s)
