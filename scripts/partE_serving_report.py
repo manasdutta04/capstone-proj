@@ -78,6 +78,7 @@ def latency_section(s):
              "customers notice the slow tail, not the mean: one request in a hundred at P99 latency is thousands "
              "of slow checkouts a day at this volume, while an average can look healthy even when that tail is "
              "timing out. The 20 sample log lines are in `docs/verification_log.md`.")
+    return {"p50": server["p50"], "p99": server["p99"], "errors": snapshot["counters"]["total_errors"]}
 
 
 # ======================================================================== drift
@@ -117,6 +118,9 @@ def drift_section(s):
              "value, we retrain on the most recent 120 days of data and release only through the pipeline gates. "
              "A single week in the monitor band (0.1 to 0.2) triggers an investigation of the source system, not "
              "an automatic retrain.")
+    moved_psi = moved.set_index("feature")["PSI"]
+    return {"base_max": float(base["PSI"].max()), "distance": float(moved_psi["distance_km"]),
+            "weather": float(moved_psi.iloc[-1])}
 
 
 # ======================================================================== fairness
@@ -167,6 +171,8 @@ def fairness_section(s):
           "be stable, and if a city's rate stays materially below the others, use a per-city threshold chosen "
           "by the same cost rule. The trade-off is that per-city thresholds raise total cost slightly and treat "
           "identical orders differently depending on location, which must itself be justified and documented.")
+    return {"ratio": float(ratio), "eod": float(eod), "tpr_low": worst, "tpr_high": best,
+            "min_pos": int(fair["cancelled"].min()), "max_pos": int(fair["cancelled"].max())}
 
 
 # ======================================================================== privacy
@@ -274,6 +280,7 @@ def oversight_section(s):
              "for the other bands it is the cost of the action itself. A human reviews every high-band order "
              "before any rider is dispatched, and support staff can override the model in either direction; "
              "overrides are logged and reviewed monthly to recalibrate the bands.")
+    return {"high": high, "threshold": threshold, "bands": table}
 
 
 def static_sections(s):
@@ -318,11 +325,48 @@ def static_sections(s):
 def main():
     s = ["# Serving, MLOps and responsible AI"]
     static_sections(s)
-    latency_section(s)
-    drift_section(s)
-    fairness_section(s)
+    lat = latency_section(s)
+    drift = drift_section(s)
+    fair = fairness_section(s)
     privacy_section(s)
-    oversight_section(s)
+    over = oversight_section(s)
+    bands = over["bands"].set_index("band")
+    s[2:2] = [
+        "## Key findings",
+        "\n".join([
+            "- **The API behaves exactly like the offline models:** on five complete test orders the served ETA and "
+            "cancel probability match the saved pipelines to within 1e-9, because both pipelines carry "
+            "`build_features` and the training-set restaurant counts inside them.",
+            f"- **It is fast:** over {N_REQUESTS} simulated requests the model work takes {lat['p50']:.1f} ms at the "
+            f"median and {lat['p99']:.1f} ms at the 99th percentile, with {lat['errors']} errors.",
+            "- **Bad releases are stopped:** the gates pass on the real training data and block a copy with a "
+            "constant feature, exiting with status 1 and naming the reason.",
+            f"- **Drift is detected where it should be:** no input drifts on the real test set (largest PSI "
+            f"{drift['base_max']:.3f}), while the shifted copy flags distance (PSI {drift['distance']:.2f}) and "
+            f"weather (PSI {drift['weather']:.2f}) as significant.",
+            f"- **Fairness needs watching:** the cancel flag's selection ratio across cities is {fair['ratio']:.2f}, "
+            f"below the 0.80 rule of thumb, but each city has only {fair['min_pos']} to {fair['max_pos']} test "
+            "cancellations, so the gap is flagged for monitoring rather than treated as proven bias.",
+            f"- **Humans stay in the loop for the riskiest orders:** about {bands.loc['high', 'orders per 1,000']:.0f} "
+            f"in 1,000 orders (probability at or above {over['high']:.2f}) go to a support call, about "
+            f"{bands.loc['medium', 'orders per 1,000']:.0f} get an automatic confirmation, and the rest need no action.",
+        ]),
+    ]
+    s.append("## 7. What a production team would add next")
+    s.append("\n".join([
+        "- **Measure live accuracy.** The logs deliberately hold no identifiers, so live ETA error and real "
+        "cancellation outcomes must be computed inside the order database and exported as aggregates; that "
+        "daily job is the missing link between monitoring inputs and monitoring outcomes.",
+        "- **Shrink the image.** The container is about 3 GB because the support assistant needs PyTorch and "
+        "sentence-transformers; serving the two prediction models from a separate, scikit-learn-only image "
+        "would make it a fraction of that and let the two services scale independently.",
+        "- **Build the retrieval index inside the image.** Today `/support/ask` refuses inside the container until "
+        "the Chroma store is built; running `scripts/partD_build_index.py` during the image build (with the "
+        "embedding model downloaded at build time) would make the container self-sufficient.",
+        "- **Alert, not just log.** The counters, gauge and latency distribution are computed in process; "
+        "exporting them to an alerting system with thresholds (for example P99 above 100 ms or a flagged share "
+        "far from 13 percent) would turn them into actual monitoring.",
+    ]))
     s.append("Model cards and decision records: `docs/model_card_eta.md`, `docs/model_card_cancel_risk.md`, "
              "`docs/decisions.md`.")
     write_report(REPORT, s)
