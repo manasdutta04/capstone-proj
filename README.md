@@ -20,13 +20,13 @@ pip install -r requirements.txt
 
 | Need | What this project uses | Notes |
 |---|---|---|
-| Language model (triage, answers, injection check, judge) | `qwen/qwen3.8-27b` (open-weight) through the Groq API, temperature 0, reasoning off | The key is read from the `GROQ_API_KEY` environment variable or a local `.env` file, which is git-ignored and never committed. Every response is stored in `experiments/llm_responses.json`, so the scripts reproduce the reported numbers **without a key**. With neither key nor cached response, deterministic stubs with the same function signatures take over (keyword triage, top policy returned verbatim, overlap-based judge). `LLM_MODE=offline` forces cache/stub only. |
+| Language model (triage, answers, injection check, judge) | Two interchangeable backends, chosen with `LLM_BACKEND`: **`groq`** (default, used for the reported results): `qwen/qwen3.8-27b` (open-weight) through the Groq API, temperature 0, reasoning off. **`local`**: `Qwen/Qwen2.5-0.5B-Instruct` run on CPU with Hugging Face transformers, greedy decoding (`do_sample=False`), free and offline after a one-time ~1 GB download, no key needed | The Groq key is read from the `GROQ_API_KEY` environment variable or a local `.env` file, which is git-ignored and never committed. Each backend caches its responses (`experiments/llm_responses.json` for Groq, `experiments/llm_responses_local.json` for the local model), so the scripts reproduce the reported numbers **without a key or a download**. With neither a live backend nor a cached response, deterministic stubs with the same function signatures take over (keyword triage, top policy returned verbatim, overlap-based judge). `LLM_MODE=offline` forces cache/stub only. |
 | Embeddings | `sentence-transformers/all-MiniLM-L6-v2` (384-d), run locally | Downloaded once from the Hugging Face hub |
 | Re-ranker | `cross-encoder/ms-marco-MiniLM-L-6-v2`, run locally | Downloaded once from the Hugging Face hub |
 | Vector store | ChromaDB, in-process, persisted to `chroma_store/` (git-ignored) | Rebuilt by `scripts/partD_build_index.py` |
 | BM25 | `rank-bm25` (`BM25Okapi`) | Letters-and-digits tokeniser |
 
-To use your own Groq key: `echo 'GROQ_API_KEY=...' > .env` in the repository root.
+To use your own Groq key: `echo 'GROQ_API_KEY=...' > .env` in the repository root. To use the free local model instead, prefix any command with `LLM_BACKEND=local`, for example `LLM_BACKEND=local PYTHONPATH=. python scripts/partD_support_assistant.py`.
 
 ## Reproducing the results
 
@@ -42,6 +42,7 @@ Run everything from the repository root, in this order. Every script fixes its r
 | 6 | `PYTHONPATH=. python scripts/partC_customer_intelligence.py` | `recommender sparsity 0.9179; held-out RMSE global mean 1.1751, item-based 1.0055` |
 | 7 | `PYTHONPATH=. python scripts/partD_build_index.py` | `collection 'help_center' in chroma_store/ holds 18 documents` |
 | 8 | `PYTHONPATH=. python scripts/partD_support_assistant.py` | `LLM calls: cache 262, groq 0, stub 0` (with the committed cache; best retriever hybrid + cross-encoder, refusal threshold 0.30) |
+| 8b | `LLM_BACKEND=local PYTHONPATH=. python scripts/partD_support_assistant.py` | `LLM calls: cache 260, local 0, stub 0` (optional: the same evaluation with the free local model, written to `reports/partD_support_assistant_local.md`) |
 | 9 | `PYTHONPATH=. python tests/api_checks.py` | `ALL API CHECKS PASSED` |
 | 10 | `PYTHONPATH=. python -m mlops.pipeline_gates` | `ALL GATES PASSED` (exit status 0) |
 | 11 | `PYTHONPATH=. python scripts/partE_serving_report.py` | `drift: max PSI test 0.0031; shifted distance_km PSI 4.8945` |
@@ -71,6 +72,7 @@ On 11 December 2026 the repository was cloned fresh from GitHub into an empty fo
 | Neural-network challenger | `reports/partB_neural_challenger.md` |
 | Segments, abnormal baskets, recommender | `reports/partC_customer_intelligence.md` |
 | Support assistant: triage, retrieval, guardrails, judge | `reports/partD_support_assistant.md` |
+| The same evaluation with the free local model | `reports/partD_support_assistant_local.md` |
 | API, gates, monitoring, drift, fairness, privacy, oversight | `reports/partE_serving_and_responsible_ai.md` |
 | Command outputs pasted verbatim (API checks, gates, Docker, log lines) | `docs/verification_log.md` |
 | Model cards, decision records, risk register | `docs/model_card_eta.md`, `docs/model_card_cancel_risk.md`, `docs/decisions.md` |
@@ -112,6 +114,16 @@ docker build -t order-intelligence-api .
 docker run -p 8000:8000 order-intelligence-api
 ```
 
+### Optional web interface (Streamlit)
+
+`app/streamlit_app.py` is a small front end over the same API: an order form that returns the delivery-time estimate and the cancellation risk with its recommended action, a chat with the support assistant showing sources and guardrail decisions, the model-selection results, and live service metrics. It only calls the API, so it shows exactly what the API returns. With the API running, start it in a second terminal:
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+It opens on port 8501 and reads the API address from `API_URL` (default `http://localhost:8000`). It is not deployed anywhere.
+
 Every prediction is logged as one JSON line to `logs/predictions.jsonl` (git-ignored, no request bodies or identifiers).
 
 ## Repository layout
@@ -120,7 +132,8 @@ Every prediction is logged as one JSON line to `logs/predictions.jsonl` (git-ign
 data/          generate_data.py, the generated raw files, and the train/test splits
 src/           importable modules: cleaning, audit statistics, features, evaluation, classification,
                neural network, segmentation, anomaly detection, recommender, reporting
-app/           support assistant: language-model client, triage, retrieval, answers, judge
+app/           FastAPI service (main.py), optional Streamlit UI (streamlit_app.py), and the support
+               assistant: language-model client (Groq or local Qwen), triage, retrieval, answers, judge
 guardrails/    input guard (prompt injection, harmful content) and output guard (personal data, links)
 prompts/       prompt templates: triage (zero-shot, few-shot), grounded answer, judge rubric, injection check
 mlops/         release gates, monitoring (counters, gauge, latency) and drift detection (KS, PSI)
@@ -130,7 +143,7 @@ Dockerfile     slim Python image serving the API with Uvicorn on port 8000
 scripts/       one runnable script per stage of the system
 reports/       Markdown reports written by the scripts
 experiments/   experiment_log.csv (every tuned configuration, one FINAL row with test metrics),
-               llm_responses.json (cached model responses), human_grades.json (manual answer grades)
+               llm_responses.json and llm_responses_local.json (cached model responses), human_grades.json (manual answer grades)
 models/        saved pipelines, the cancellation threshold, the neural-network weights and the
                assistant configuration (retriever and refusal threshold)
 ```
