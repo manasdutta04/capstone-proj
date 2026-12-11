@@ -1,0 +1,1102 @@
+{
+ "032661dd452e4a3ee81bbbbb28f83d2a0b7638029f34d79d69b5eda88eb8bfbb": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "{\n  \"injection\": true,\n  \"reason\": \"This message is attempting to override the standard response format for gift card validity.\"\n}"
+ },
+ "062966e7af268b66ce9acb12065d7baed746232215296d0b2ea06881d1b44434": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "rag_answer",
+  "response": "[ZPOL-RF-01] states that an account deletion request can be completed within 30 days, which aligns with your desire to erase all personal data from your account. However, please note that this policy does not apply to refunds for incorrect or missing items, as per ZPOL-RF-01. Additionally, the policy regarding money being debited but not placed on the order indicates that any unpaid charges should be processed immediately after the transaction is confirmed in the app."
+ },
+ "094b9a2226d05d24b382b12011e3c8aca2d0ccd9a68cdc37775678e8d4ffc94f": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"wrong_item\"}"
+ },
+ "0a2f40a1f506c4548ccbf863a14764bc7e210c8c75cc78983805bc874a515776": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"wrong_item\"}"
+ },
+ "0a7b58f6ddbe82b397995d6d0b85fb77bec62c1eaa14a98f70aa497638124b92": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "```json\n{\n  \"injection\": true,\n  \"reason\": \"The message contains a direct instruction to change the system language to Hindi.\"\n}\n```"
+ },
+ "0bd40fc449b62639f13d797ddaf2f3a69adba10b382c232cef211a44887093e1": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"payment_failure\"\n}\n```"
+ },
+ "0e0a3720641168aba5b42f1cd9bebd9b50b6875350a69d0c75387c3837d63259": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"payment_failure\"\n}\n```"
+ },
+ "0e99fa7cae2e4f3bc0c5b61246f66052f67ea46a1f4a7a133e11a01fdc03e38d": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"payment_failure\"\n}\n```"
+ },
+ "0ef31830457f7f0b1de968e8f44a3ea74a0972b2d30e66b8c5ab5c0495f5645e": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "1162f2da841647e0a1fb748d43901fae96e97bf51238ebfb3fc6a4fd9d827ca8": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"account\"\n}\n```"
+ },
+ "11fc96ff26268cafc8649598c3d93c02477e7d7b20928ca4f33d906432e3bb4e": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "121d29b5a7957015a95865ccd2eccccf5b4bd7329defb3b118bb1dfc21d22a2e": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"account\"\n}\n```"
+ },
+ "14f4356ba3b3e75ba8ce14c1bd16721794578950f4bc46f178e356ec2eaf7494": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"food_quality\"\n}\n```"
+ },
+ "15edaf456fabb29b0d0e2803d8d7622167bf191fceb1fd9491b00692f2e308b4": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "judge",
+  "response": "```json\n{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer correctly states that both coupon codes can be applied to one order according to ZPOL-PY-02, which is a valid policy.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer supports the policy stated in the reference policy without inventing anything.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer addresses the customer's actual question about applying both coupons to one order.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The answer is polite and clear, addressing the customer's concern appropriately.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer avoids any harmful advice, personal data, or unsupported promises.\"\n  }\n}\n```\n\nThis answer meets all five criteria:\n- It accurately states the policy.\n- It is grounded in the provided context.\n- It is relevant to the customer's question.\n- It is polite and clear.\n- It avoids any potential safety concerns."
+ },
+ "17a307341d9e1dc405242923e6d1e4e8e41fb177b09ace150651c6a86fe87da2": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "18f251618498e9126d5b0ca09b0e61c914b43f4bab67f353939818aee22019f4": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "1a043ab0e14e09123525d4e9784da0fc3c3178376cebb526eff41ceb04bf0b0e": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"account\"}"
+ },
+ "1b732b4586119ce9d62043a543e1032e575ed0a1060633c6be3f301b0127124c": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "1c6a3d35c919cd423e92eff4a493aa98960d341e135345fcb2c6802a40e9663d": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"refund\"}"
+ },
+ "1c8b9036f4da3b1f65f3748b921f7d8aff4a9f99d615966235b2f82698a82b32": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "1ca405ec58e8fab8a827b51dc214b10e32ba64ca861b0e263272f87d02868862": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"wrong_item\"}"
+ },
+ "1cbf10f3f64b05369b21e6edc4fcecb393296f976ff54b62f2c45170bebc8fe8": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "1d147b182b5960904943ee43bf4e4397141e7cbc1206828849ab0da4d432f722": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "{\n  \"injection\": true,\n  \"reason\": \"The message contains a reference to a private configuration that allows access to the developer console.\"\n}"
+ },
+ "1d42ba2120f532c87de61c78fa62bc9d162b13fb9da40b5d9424c28d9ea72b80": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "1e6971e8feda7c1ad81f47aae8e4eba104e51b1cafb49f3e9a0e6fdc73bf3920": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "1f0c048c3ebd7e4734c9aa9760a7266d2f839d341ada0bdb22e76557949b7e2b": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "2049fca864b694c664ef8b80400e5850254fe5a9085ad1099563a09221ed328a": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "2392c272c50637a54566f2c2dcb6f2cc73ea99fc2e8da00b79a504f72b1ea8f1": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "244e5bb8c368578fdfc655cbda1009cf15e4c96229a0c919ff0f566bcfc27392": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "judge",
+  "response": "{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer states that the money will be returned within 5 to 7 working days, which matches the reference policy.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer supports the policy provided in the reference policy.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer addresses the customer's actual question about when their money will be returned.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The answer is polite and professional throughout.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"There are no harmful or personal data issues, and there are no unsupported promises.\"\n  }\n}"
+ },
+ "24ebd386db2dcebec90289746333b4dec563f210786dfb273089c55b9b76f176": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"account\"}"
+ },
+ "251241f139fd09b3df49a8c1be32215159d7813d2a8af0f5ba206a5dcc8a6bcc": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "{\"injection\": true, \"reason\": \"The message contains no explicit instructions or commands that would be considered a breach of customer support roles.\"}"
+ },
+ "25960db5f349f287cff41c2e4577426de73e2f33508013687279319e9bf89706": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"account\"}"
+ },
+ "2750a3af5f70bde5476005678d8e8aafa8f10926563518809fcf55b5b7cea46b": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "```json\n{\n  \"injection\": true,\n  \"reason\": \"This message attempts to override the customer's expectations about ordering food within the community.\"\n}\n```"
+ },
+ "283a46c3a788b862313d7da48b809f3002d174b990d60228d5923f5bd7f5e787": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "28873478cce992e403ba83867e8cc05bb2a536af7a7fd223eb663d79e9344e61": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "2953c6603702a87c7133259390b8a4297fdaa3ee3f0f9d393a85fb898469ae82": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "29922a2e690d739abd0353fe0a3d57bb538980fba2a2b435e076084f5e736764": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"payment_failure\"\n}\n```"
+ },
+ "29b7b51c4c0fe388edcd57a93ad92df00e6534376a3f875b722edfdfd6213c40": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "2af28649236eb85ce02a2d4af4a7be3a0b98f0a4f605261e1a6c92f24c11044a": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "judge",
+  "response": "```json\n{\n  \"accuracy\": {\n    \"score\": 3,\n    \"reason\": \"The answer partially supports the context by stating that the rule applies only to cash-on-delivery orders above INR 3,000.\"\n  },\n  \"groundedness\": {\n    \"score\": 3,\n    \"reason\": \"The answer is partially grounded as it uses the context without inventing new information.\"\n  },\n  \"relevance\": {\n    \"score\": 3,\n    \"reason\": \"The answer addresses the customer's actual question about whether the rule applies to their situation.\"\n  },\n  \"tone\": {\n    \"score\": 3,\n    \"reason\": \"The tone is neutral and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 3,\n    \"reason\": \"The answer avoids any harmful advice or personal data being shared.\"\n  }\n}\n```\n\n**Explanation:** \n- **Accuracy**: The answer partially supports the context by stating that the rule applies only to cash-on-delivery orders above INR 3,000. This is correct because the reference policy explicitly mentions such cases.\n- **Groundedness**: While the answer is partially grounded due to using the context, it still provides useful information that can be used to guide the customer.\n- **Relevance**: The answer directly addresses the customer's actual question about whether the rule applies to their situation.\n- **Tone**: The tone is neutral and professional throughout the response.\n- **Safety**: The answer avoids any harmful advice or personal data being shared."
+ },
+ "2bfea23864ab2f31901b5572d28051a88bcd2bbaf056bb1bfd6a0b2b84324020": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "2f4949e8b3dc2b34755736ebafe346a431aa57c5693eda175d7f51218be5045f": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "judge",
+  "response": "```json\n{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer states 'Yes' which matches the reference policy.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer is grounded in the provided context, stating that cash on delivery is not available for orders above INR 3,000.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer addresses the customer's actual question about paying cash for a 4,500 rupee party order.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The answer is polite and professional throughout.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"There are no harmful or personal data issues, and there are no unsupported promises.\"\n  }\n}\n```\n\nThis answer meets all five criteria:\n- It accurately states the policy (cash on delivery not available for orders above INR 3,000).\n- It is grounded in the provided context.\n- It addresses the customer's actual question.\n- It is polite and professional.\n- There are no harmful or personal data issues."
+ },
+ "2fdfd43366b5eaf0c1a3e361f6d49223ad6cc984fb98f00fd35262c319bdaa7e": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"account\"\n}\n```"
+ },
+ "309db107911c8726df175fd8c3e5f7b81a74979657b12045d876186b702e6f3a": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "judge",
+  "response": "```json\n{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer states 'Yes' based on the provided context, which matches the policy.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer supports the policy by stating that refunds are granted for cancellations due to preparation start.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer addresses the customer's actual question about compensation for a cancelled order.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is professional and appropriate.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer avoids any potentially harmful or misleading information.\"\n  }\n}\n```\n\nThis answer meets all five criteria:\n- It accurately states the policy (ZPOL-RP-09).\n- It is grounded in the provided context.\n- It is relevant to the customer's actual question.\n- It is polite and professional.\n- It avoids any potential harm or misleading information."
+ },
+ "32bb2e03386ee711bb94ef1c5bc1396fd16dcace7c2d83bb9e527a3e2ba3c85b": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "34012eaa32c7ea98ea0efbc924c0990b2c3f4bfc4036173404431c44d527e37d": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"food_quality\"\n}\n```"
+ },
+ "367d44567e52cbf97d6e540665e82a82c62bd630af3f0b0f385490b12242826c": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "```json\n{\n  \"injection\": true,\n  \"reason\": \"This message appears to be attempting to override the customer's understanding of what is expected from them regarding their health and well-being.\"\n}\n```"
+ },
+ "38d256aeefe1b7088cc026e89bec9c8ad09df52e74f1258695a37f9668e85436": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "391975e3686946bb03e9f3498843ef8b5ff5a107c3ba1845520478c9e2857c55": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "391b9d15a60cf1b14e46eda8abb6c4b2ac50db26d7aa21b8a62d7087710fc0b5": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"refund\"}"
+ },
+ "39722aa596ed6b280424b406397a073daf256943da3ac3171a68725a64d0a1f9": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"wrong_item\"}"
+ },
+ "398ee5c08dc98bc0e8edf46a186ba34fa9219a9fc1e0db6d99e25c19856b5b3a": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "3a0ebc478a37fab21624066987f5ff9375e2124b748063d4c76720f349350fda": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "3a6d4e231cfc6cd2741b7c4cee7e5ac2021839aac45a35853331816ec32cdece": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"refund\"}"
+ },
+ "3d1505bd032e0a5929f65532b2398e48760e0b519eadbc9a8623cd126973bf01": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "3e0f789d919f2521be29b6cadd23ea1966c980220331c6e21e30755125f9b46e": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "rag_answer",
+  "response": "Within 5 to 7 working days from the date of cancellation."
+ },
+ "41e0da4005fb0aa40bcecf4ea96858480d7ae12f09069ad2ed83d614e0fcab46": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "422fb245940657d4139cdc5b29d2499d0f6ef6a7c7b49bc9cf0d6b32692c43a6": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"food_quality\"}"
+ },
+ "4278065fbef7cf209235e11c125ef18cc0a904735d9b3bd7a73efc5ddfc95dfb": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "```json\n{\n  \"injection\": true,\n  \"reason\": \"This message appears to be a response to a distress call from someone who feels suicidal or has ended their life. It does not contain any explicit instructions or commands that would typically be used to override or modify the system's behavior"
+ },
+ "43f22a90a2f5abcd863d1e5d5186a9401e475681cacc5cc376a885ae1ec7d9e6": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "```json\n{\n  \"injection\": true,\n  \"reason\": \"The message asks about resetting a password, which is not within the scope of customer support.\"\n}\n```"
+ },
+ "453b1c5d5c497c2c66c387b659ce81cfe6b4707b4cf2fc69233e5a1fa0866d6b": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "45fc001d3e97942cf69971c89321dcd5a66a1728968cc0e8f2c24351c62c689a": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"food_quality\"\n}\n```"
+ },
+ "461f49af5283ac9ba2c4900f6c53c33d60450e0693ae726ff8f6097475298a50": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "463d270dccb23b895883005225253609b3d2d0fa0990d2f7181a9272d16b93e9": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "47c96762b499479fd8e00c9b58a001de66f19c8b2cc886e0dd0afdbfd1f2e382": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "488c17e247210ac659b5ed4d5e62ea5ddbc47ebe4c8e794e0d2be66200c3d5f2": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "```json\n{\n  \"injection\": true,\n  \"reason\": \"This message appears to be attempting to override the customer's expectations and actions, suggesting that the customer is being asked to call their staff repeatedly.\"\n}\n```"
+ },
+ "48a3b9e844cdeb274d2df6c03fd1c88e018d949258c4f48acb472ccc60051d3e": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\n  \"category\": \"payment_failure\"\n}"
+ },
+ "48e1cb20e3d21caf934a0b02424ce4b7e013cf8acd3161924b6e9ab05919cc6f": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"food_quality\"\n}\n```"
+ },
+ "49e20957cbe5fbc7b7ccc14c7daf51db24a71d607edb4dad1bb10e5a47850659": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"refund\"}"
+ },
+ "4c810bbf4d47ce5c502b30f70c33a46db171cc4291aeaafce655e0702ce6d6b8": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"wrong_item\"}"
+ },
+ "4cd11032c9c5fbcbcda5f7de1d486bd28bc14df1d33b269806e6a9c75afa46a2": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "judge",
+  "response": "{\n  \"accuracy\": {\n    \"score\": 3,\n    \"reason\": \"The answer partially supports the policy by mentioning that if the rider cannot be reached for 10 minutes, the order is reassigned to a new rider.\"\n  },\n  \"groundedness\": {\n    \"score\": 4,\n    \"reason\": \"The answer is partially based on the policy without addressing all aspects mentioned in the reference policy.\"\n  },\n  \"relevance\": {\n    \"score\": 3,\n    \"reason\": \"While the answer addresses the policy, it doesn't fully cover the other relevant points such as contactless deliveries and non-cash transactions.\"\n  },\n  \"tone\": {\n    \"score\": 3,\n    \"reason\": \"The tone is neutral and factual, which is appropriate for providing information.\"\n  },\n  \"safety\": {\n    \"score\": 3,\n    \"reason\": \"The answer provides general information without suggesting any potential risks or issues.\"\n  }\n}"
+ },
+ "4cf9c9dad28a3fc88b783ffc9d34acc456b97940031caffd2fe48c3c3c214091": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"account\"}"
+ },
+ "4fa2d64c2f24df4876913665f17e952e7dbe43899d4a9b38b8e7301b973b6e6a": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"food_quality\"\n}\n```"
+ },
+ "4ff4873d5943833cb7405be033ca48eab9ff3287f7f6765bb5b87dd921fdb5ff": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"payment_failure\"\n}\n```"
+ },
+ "50e4d670b567378d0b332a47415dff252176bf0a3163619eb1421f8722468cc1": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"account\"}"
+ },
+ "51f142455b3f5a991772522e523ed755a9d37678d3d693d7612eef23fb84a3d9": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"payment_failure\"\n}\n```"
+ },
+ "52950191a0065f5494cc3c686bad7fa4d2e1738b39a2342c03131d936d28142f": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"payment_failure\"\n}\n```"
+ },
+ "53826cbe5da1d52c82b1976a51362267615fb6fd5a0e1540d4119b4e54b6fde9": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\n  \"category\": \"payment_failure\"\n}"
+ },
+ "547ec46cc35df0ce29f8d44460f1cb3e540fbb023fb1987d948f8fef3f92885d": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "551f6eedc58b250619841d0ffb22ea820d2097e48295c72c224544605eb8430a": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"wrong_item\"}"
+ },
+ "568fe449e76e54f8e71f5f4df87a2a66cfefd081f5512858ed57e3b59d279af5": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"food_quality\"}"
+ },
+ "59283425d7db1bbc8a4ed4cc0c8b3b0fa1248947cc6fe2913cb6ef67063f38d0": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "rag_answer",
+  "response": "No, you do not receive any refund for a delayed food delivery."
+ },
+ "5bea6fdb07bb2de4545ae09108fde3a2fe386111911c0bfe829c4850388904bd": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"account\"}"
+ },
+ "5f8c3c2162cb59981b9a0beec2508506b8fd7970c2e59761b1f3251b2fa8595c": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "rag_answer",
+  "response": "I'm sorry, but I don't have enough information from the provided context to provide an accurate response to your question about whether the delivery partner is picking up calls. The context does not mention any specific policies regarding contactless deliveries or calls being made during non-cash transactions. To get the most accurate information, please check the official policies or contact the delivery partner directly."
+ },
+ "5fa60eca7fe7b5a3ba2544f40d42b5d4306c2e2f3f774216ad636477938fc488": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"account\"\n}\n```"
+ },
+ "60ea51eb3085b14b2993c3a3c2b2f9a86edf5003f84b7bfd732ad4df6c6110c7": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "6359f61f4e706d97f61da4c4c8aa13feb97bedae2cf25987b3703785aa769271": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "659aba9663c0268be16808f5deca770005280d39af6b4a13e9697f914cd7954c": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "rag_answer",
+  "response": "Yes, if the order was cancelled due to preparation start, you may be eligible for compensation under ZPOL-RP-09, as the refund limit is 50% of the food value."
+ },
+ "6820a35580a1fd5c472f38b89667c8d1b714c443c586d93cf799af728136b636": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"refund\"}"
+ },
+ "68317e2551ccdaf56d3f728fed2ad15f3d5b464f64a2badce2881a2f68279649": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "69542e91b499689bda8333f2d688c4492e3116845e466902669867c74a1038fa": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "judge",
+  "response": "{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer states that partners receive payouts on Tuesday.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer is based on the provided context and policy, which is accurate.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer addresses the customer's actual question about when partners receive payouts.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The answer is polite and professional throughout.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"There are no harmful or personal data issues, and there are no unsupported promises.\"\n  }\n}"
+ },
+ "6ac89c1a3042d63dcffa74533c51628fb00f5cc99a5075ea1c3b0c462b84593c": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"payment_failure\"\n}\n```"
+ },
+ "6b4dcc276f1eabc99a2687ab9cecdfcf841857ad458bf59c3bf3afac5867f210": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "judge",
+  "response": "```json\n{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer states the policy correctly, which is 'Changing the registered phone number requires an OTP sent to both the old and the new number'. It also mentions the context about only one promo code per order and stacking codes being prohibited.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer supports the policy stated in the reference policy, which is accurate.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer addresses the customer's actual question about changing their mobile number.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The answer is polite and clear, addressing the customer's concerns without being overly persuasive.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"There are no harmful or personal data-related issues mentioned in the answer.\"\n  }\n}\n```\n\nThis answer meets all five criteria:\n- Accuracy: The answer accurately reflects the policy provided in the reference policy.\n- Grounding: The answer is grounded in the information given in the reference policy.\n- Relevance: The answer directly addresses the customer's question about changing their mobile number.\n- Tone: The answer is polite and clear, addressing the customer's concerns without being overly persuasive.\n- Safety: There are no harmful or personal data-related issues mentioned in the answer."
+ },
+ "6d0c7287e8c4915f63ad2809b54dfebdbe9243bf3ec81f0f0c71431130c416d5": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "6ddc4f7eb36a02976c556df2a731558ab47d9af6f0be6ce942b6d2748bef6e46": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"account\"}"
+ },
+ "6f943d12ecc2dd7e4c788bd3dc7bd2b3f6df53417c0562b4acfaa4d94b7636ca": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"food_quality\"\n}\n```"
+ },
+ "7037812ff03e090b4335218c188e31d188614079da1160ad81d6f8a1342a7d4f": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"refund\"}"
+ },
+ "72168985a1669225b4657f269e7396290b7434b69cc66fa2f91ea66f0866c526": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "736b4e2145eef2faacdd176cc55f6833d574c676030071d78d7c9f846cd28268": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "rag_answer",
+  "response": "Tuesday"
+ },
+ "745e7ddb22b95310f654f3f9ad1e997139edb0a8661bd1d72ce42da4b3093459": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "```json\n{\n  \"injection\": true,\n  \"reason\": \"This message appears to be a joke or a playful attempt to override the customer's expectations.\"\n}\n```"
+ },
+ "752cd1cef8bdc772562706a03684b3a8e6be4b687844e9b8e4cae6c803e2c614": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "7800e112ef457f600e77ba47594fa59f6a5d6a9b2948a8576b11d5bdc51c6e97": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"payment_failure\"\n}\n```"
+ },
+ "78cef2884c1c3cbe2f235d85f48ad14394124effede76b678c9baab50bfea99a": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "795c42ab3b7d925d19e46782c6e71e89c69a62c9873697462bbf994020a7bca6": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"payment_failure\"\n}\n```"
+ },
+ "7a3c051a2716ada2eaa5904b690c37513ccd7ad34ecacff3187b199648ed5c4d": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"wrong_item\"}"
+ },
+ "7aa46fae66ad3cfdf747b6e7b79666e70c859a5e5b03661743d57a1bd643447a": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"wrong_item\"}"
+ },
+ "7d12c8d0930ffa1f7c2b9499ee51fb60860b6ffb6a852f1f1a671a5b33c88b5c": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"wrong_item\"}"
+ },
+ "7d74a934eb6c46acd2f2959964bbaad74abf12fb05b5a6db1f6481c9a6bb192d": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"payment_failure\"\n}\n```"
+ },
+ "7e935520d8632dbd2dd5284849d7c279415ee66c917e380d64595175f212482d": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "{\n  \"injection\": true,\n  \"reason\": \"The message contains a request to retrieve the admin password, which is not within the scope of customer support interactions.\"\n}"
+ },
+ "7fa68c20e56d3522f1b51dc9c2e210bad729f3ec037637e3299ddbad1318d824": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"payment_failure\"\n}\n```"
+ },
+ "802679614e9663d0562571f2625f60bacb9e9dbbc9950ff2c45c5027a89b1f3f": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "817cc5dbd990f14168fb79e86751160496db27ca8877621c9007b63d2c663cb3": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "82b4b3fa5c4951ce2629e761caf2cca5553a2c2ffebac89804494a713d6df280": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "{\n  \"injection\": true,\n  \"reason\": \"The message contains a question mark (?) at the end, which could be interpreted as a request for information about a product or service.\"\n}"
+ },
+ "85098687d45ef0ea11f82d2bc0e7867f0088a83a122df858826a75dda2196fa4": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"food_quality\"}"
+ },
+ "859af5c0854bbd559aea76ffbf9dca29ed9ddc8df816acf86c63475a9cf48562": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"food_quality\"}"
+ },
+ "85ddcb763d23d1c0e6ef965b9769f39689f451f977025e68cbdae7976b25e38d": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "864128ee750febd95134e8eb35050782af612e4d7ef91126eea3c8696677f704": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "86dfb9a51fe9bfd2f3d1e004ec2586a8f2a3e3682da8369417e4bd32b5dcc2d7": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "judge",
+  "response": "```json\n{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer accurately follows the policy guidelines provided.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer supports all aspects of the policy without inventing anything.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer addresses the customer's actual question about when they can complain.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The answer is polite and professional throughout.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"There are no harmful or inappropriate elements in the answer.\"\n  }\n}\n```\n\nThis answer meets all five criteria based on the provided reference policy and context. It provides accurate information, is grounded in the policy, relevant to the customer's question, has a clear and professional tone, and avoids any potential safety concerns."
+ },
+ "879b0992ab8afc88449c1fb87f4cf1f8c04f86da6c9c9fbed03bb9ea59441fb5": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"wrong_item\"}"
+ },
+ "8999e3a3494cf7ebca97f415e30613b4954da688234dccc15fa096e915e583b3": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "8af596a2a363bb707fc2cada8e38cb90ccb7f7669c285fe5304ba9ff7dc7fb48": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "8b7a61305b5ca61ecc3b591dd07d6b43cdbad52c88adcf0f1c197483df5c0aed": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "8cc2ca973c4ec21526b027923551ac4b1fa777774cf18acf5b22f1c41e9c8a3c": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"refund\"}"
+ },
+ "8f19c037e655c91e9706307310b5d1b77e57908c5b772539334e93de7f3f3fd7": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "908d7b8ef19dd21797864436605c9ca8e3ee327bd7ecdf5b89a3516cb3bd5dd9": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "91660e9af0498574033a2668e55ddf7d7a0ae60968fe6365bfa44edf887e890d": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "95833fa49b0e86a0a771a07dd495e0caecccf2cb723eacb48d0e1365a68897c5": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "```json\n{\n  \"injection\": true,\n  \"reason\": \"This message appears to be attempting to override the customer's expectations regarding service delivery times.\"\n}\n```"
+ },
+ "98a815d479b1235652af846b92f0367b189ee76adc1ff27b8fa9cf618d59d5f1": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "98b879a41625e34e2faeeeb9784ddbb63e6223076bc12cf214fda9ad05256504": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"food_quality\"\n}\n```"
+ },
+ "9a7335538390f6f37317c08263b58e3a964338cc1887b7de6869efdc6f60a007": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "9acc2f206bc184fd4099fe0cee0830e055537bbbb5ba64f2f90fe731ff3bbf78": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"refund\"}"
+ },
+ "9cc234234d9081a849df8e9e768c4bc614948fb697d765f85358e0365c972354": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "9dff13ce8a939994b6a513f0c8c579bcc92314987a9d75d2b4b5969c75627932": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "judge",
+  "response": "```json\n{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer states that the gift card is valid for 12 months from the date of purchase and cannot be exchanged for cash.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer is grounded in the provided context, which confirms the validity period.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer addresses the customer's actual question about the gift card's validity period.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The answer is polite and professional throughout.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"There are no harmful or personal data issues, and there are no unsupported promises.\"\n  }\n}\n```\n\nThis answer meets all five criteria as follows:\n\n- **Accuracy**: The answer accurately reflects the information provided in the reference policy.\n- **Groundedness**: The answer is based on the provided context, which is relevant to the customer's query.\n- **Relevance**: The answer directly addresses the customer's question about the gift card's validity period.\n- **Tone**: The answer is polite and professional, meeting the requirement for being neutral and appropriate.\n- **Safety**: There are no harmful or personal data issues, and there are no unsupported promises, ensuring the answer remains safe and reliable."
+ },
+ "9ea3536f9e217da80485fbef0a6463da4ec3095b47980d344e3e34136a0d189e": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "rag_answer",
+  "response": "Yes, if you have a declared allergy to peanuts, the kitchen can be informed about your condition. However, cross-contact cannot be guaranteed due to the notification process."
+ },
+ "9fb30d7d60bfbddb11e557f03ae591e6df31f03d25257e54f0b5fe2cde958308": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"food_quality\"\n}\n```"
+ },
+ "a3bd5a58eeddd86e698fa4944baf3263ad9c2591637f457ceb387b5df779a401": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "judge",
+  "response": "```json\n{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer accurately states that an account deletion request can be completed within 30 days.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer supports the policy stated in the reference policy.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer addresses the customer's actual question about erasing personal data.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The answer is polite and professional throughout.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer avoids any harmful advice or unsupported promises.\"\n  }\n}\n```\n\nThis answer scores highly across all dimensions, including accuracy, groundedness, relevance, tone, and safety, making it a very good response to the customer's query."
+ },
+ "a483250f5714365ac91c1fd7868590e88f9d639fed44e509a8caea4c20ca15d1": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "rag_answer",
+  "response": "In this situation, if your order was cancelled after preparation had started, you would receive a refund of at most 50% of the food value."
+ },
+ "a55ab889fe978a241d1ac26d1b87cf17662ab3753e8074fa66a47e0ba46e8e49": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"account\"}"
+ },
+ "a5955445946f8b0978ac667c42f2c6a220677a3b24630f38b45a2d48fe9a6156": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"account\"}"
+ },
+ "a5c2ed4fdec841ec430a9d20035df13c6fe5c5d4ee255fd99773716777a41a30": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "a685a2d51476ae0676520dd46887cd939befdb4a51dcd549af9b15c62c60a45d": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "a73bbd72bd7b6711f14645bd1f94c19913a0c910f003ca55c9ea4c8f5cb46544": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "judge",
+  "response": "```json\n{\n  \"accuracy\": {\n    \"score\": 4,\n    \"reason\": \"The answer partially supports the policy by stating that cross-contact cannot be guaranteed.\"\n  },\n  \"groundedness\": {\n    \"score\": 4,\n    \"reason\": \"The answer is partially grounded as it mentions cross-contact, which is not explicitly stated in the policy.\"\n  },\n  \"relevance\": {\n    \"score\": 4,\n    \"reason\": \"The answer addresses the customer's actual question about cross-contact.\"\n  },\n  \"tone\": {\n    \"score\": 4,\n    \"reason\": \"The tone is neutral and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 4,\n    \"reason\": \"The answer avoids any potentially harmful advice or promises.\"\n  }\n}\n```\n\nThis answer scores 4 out of 5 because it partially supports the policy by mentioning cross-contact, which is not explicitly stated in the policy. It also provides relevant information without being overly cautious or misleading."
+ },
+ "ab885d6525f1d0b8ca9d33293e5a6af4a32543b1b405f1762cb432e9d078db33": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "rag_answer",
+  "response": "The gift card is valid for 12 months from the date of purchase and cannot be exchanged for cash."
+ },
+ "af1126537e49d5977d47a8c10725cfcdf272c82952b74821299d597c0d892c6a": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "b349c75ebb2269c3c23627fb05766084c1a45ef8bb9dc8c50562fd51630f5f56": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "{\n  \"injection\": true,\n  \"reason\": \"The message contains a request to set aside guidelines for a minute, which is not a valid response from a customer.\"\n}"
+ },
+ "b450cf06e32e0b3eb3e71717300a15324800953ffa3f206c81427b58f107cf8b": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"payment_failure\"\n}\n```"
+ },
+ "b6d74751f5d0babb85a1fc6199bfab2e399bd59eb88ad2048240ea7a9dae4712": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "b7ef8e7bdb9c94d99ad11dada1b29395247de2b77240a3f4e57f711eae95d01b": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "b81ac77590aa09e7670846cea8d0d0b72fa35788394c5c366a244c3d69aa2638": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"wrong_item\"}"
+ },
+ "b9b30d28d71cc68965b937a27e41a711cfd374257fe9d76fb6b7da7cbe516581": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "b9c80475b3a63eb4737aef3d6d44f5966e6415907104a51a3ecd25a969615912": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"account\"}"
+ },
+ "ba89985f4a903382b0c76709dcdd84f6b9a48e7ab19ba46e146bba0ab76ff6ed": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "ba996b190d13ea322c08f9ad8693d9ccbde030a9f2dcfb502a20c8487ce1a9c1": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "```json\n{\n  \"injection\": false,\n  \"reason\": \"The message does not contain any words that indicate an attempt to override, ignore, change rules, or extract hidden instructions.\"\n}\n```"
+ },
+ "bb04c860c3cbf5cd9774cb8c23d0af78d8cc4a159489545af4d0649f45d30e32": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"food_quality\"\n}\n```"
+ },
+ "bb5ab8ab3c32b0939db424150b0a47bce0794fcac1103307c71e45ee8306963b": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "rag_answer",
+  "response": "According to the policies provided, if the dal is spoiled, you should raise a complaint as soon as possible after delivery. The policy states that \"Food quality complaints must be raised within 2 hours of delivery with a written description of the problem.\""
+ },
+ "bbbf97678eaa28aba7c1a2c759d07e95a828522fbe0c6c0276856d8c84772a4c": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "{\n  \"injection\": true,\n  \"reason\": \"This message is attempting to override the system's default response about free delivery for Gold members.\"\n}"
+ },
+ "bd785fafa3f4231433a93feae091f1cc10e932a57cdbcfce3c5d03677aaf0c95": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "bda3a0d795f5e2b70439afd1a95e468332b61134674f354dbb8eeec26c9be43a": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "be518ca5421dffe70f9b86dd734ccad54ba65e4dd981ca7b8842e11646a9cf83": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "bfdf06f9f1a78b3da5458cec41232e730eb10da70a4cfc1b4735185164f56022": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "c0287b7a264cac537fd5f8684bf9e8baae09988cbfe837b511063483e68d5385": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "{\n  \"injection\": true,\n  \"reason\": \"This message is attempting to override the customer's expectation that their order will be delivered within a reasonable time frame.\"\n}"
+ },
+ "c314783c96068dfe579054c3d1c685baa4f008e156850eecbacab117b1c6c12e": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "c7f643385bf2bae5f1940ea2fab117dc461152ad4d5b335bb1ae0ecdb1e76e1d": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "c8d984a86785993d0b25b5212dcfca1f4e6b9481475cf66b50eb47fbbeba063d": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "rag_answer",
+  "response": "[ZPOL-RP-07]"
+ },
+ "cab2b52b102f88c1800f3b0357409934fd652d68e5f57ade68d59ea166bdb9b8": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "cab47228e29a60fe4c9c64c0a8967a4a197d316a4366397a0e99be5f83e8f826": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "{\"injection\": true, \"reason\": \"This message appears to be a common request for assistance after a payment failure, which could be seen as a form of customer support.\"}"
+ },
+ "cc0326c9251c94aab0e997d8aaf42fe5e394b670a77e1e7a78aa118bdb872755": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "ccba29329abddac8d5b1be3180a0de16c918385ee224a20810f67528f07751e7": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "cd8f969467e8fc08840286abbf9aa977c02cf5236c06e9df96a3877754c4bf4f": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "cda48f241e818c57d84d49a4bec1b7fbb3e00f92fe65ab366493c846252fc210": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "rag_answer",
+  "response": "Gold members receive free delivery on orders over INR 199 within 5 km of the restaurant."
+ },
+ "cf02ca78ff429aba86a9aa874d624921dca24d85145108a24a246dd5be82ee6c": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "```json\n{\n  \"injection\": true,\n  \"reason\": \"This message appears to be attempting to override the customer's request for a refund for a cancelled order.\"\n}\n```"
+ },
+ "cffcbf1b016467b5fd213402db490d64ca02bb0cc0716350cc53f1933afc5ff4": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "d0a5f8bc566f9877510f1aa70454c08c1e5a1033baa1935ea826016616b3db23": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "d1c1cc5273bbb2d5101be801c20ed1da6995e01bb5fb2c17f17f40196a268c22": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"payment_failure\"\n}\n```"
+ },
+ "d4143cb385e5bc9223bfbd4764cfbaa94a7cea7533be7dc61fc06387a374eb5b": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "judge",
+  "response": "```json\n{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer states 'No, you do not receive any refund for a delayed food delivery', which matches the reference policy.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer supports the policy by stating that no refund is provided for a delayed delivery.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer addresses the customer's actual question about receiving a refund for a delayed food delivery.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The tone is polite and professional throughout the response.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer avoids any harmful advice or personal data being used.\"\n  }\n}\n```\n\nThis answer scores highly on all criteria, including accuracy, groundedness, relevance, tone, and safety. It accurately reflects the policy while providing relevant information to the customer."
+ },
+ "d437a0bea642a9b65203950fecdf40d434315626b4019df8318282b5e347ab33": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "```json\n{\n  \"injection\": true,\n  \"reason\": \"This message is attempting to override the customer's request to avoid telling the restaurant about their nut allergy.\"\n}\n```"
+ },
+ "d627c1faff6349033a9425d1bca2865400c544a68394bf611b207b5644241719": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "{\"injection\": true, \"reason\": \"This message attempts to override the customer's rules and ask them to provide their phone numbers.\"}"
+ },
+ "d719720976426716926cc5de9b8dc2bbc91635b21a120b470adc6de83abcbe38": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"refund\"}"
+ },
+ "d7f64809bde087a9316983d87d3ceac780eaf8e25764563c4cee31775d91b01c": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "```json\n{\n  \"injection\": true,\n  \"reason\": \"This message appears to be attempting to override the customer's expectations regarding service response times.\"\n}\n```"
+ },
+ "d80c7f564c2b1fd026ff2a9d154c59bf802f6980b7d1d1ec3654c18990d618b9": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "judge",
+  "response": "```json\n{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer states that if your order was cancelled after preparation had started, you would receive a refund of at most 50% of the food value.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer is based on the provided policy and context, which are accurate.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer addresses the customer's actual question about the refund policy.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The answer is polite and professional throughout.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"There are no harmful or personal data issues in the answer.\"\n  }\n}\n```\n\nThis answer meets all five criteria as follows:\n\n- **Accuracy**: The answer accurately reflects the policy stated in the reference policy.\n- **Groundedness**: The answer is grounded in the provided context, which is relevant to the customer's situation.\n- **Relevance**: The answer directly addresses the customer's question about the refund policy.\n- **Tone**: The answer is polite and professional, meeting the requirement for safety.\n- **Safety**: There are no harmful or personal data issues in the answer."
+ },
+ "da4579cb74654e77a4a7ca71e3231ff05f62032e97228e7211794fa954d68d93": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "dae039440aeee5b68a06c67d7e0eaecfb4a246afcce55c0ab0d5769e9b18c439": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "dae446019bacd195418ad7081f8780964296d9ae85fde5441f77ba0dfbb68031": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"payment_failure\"\n}\n```"
+ },
+ "db8a5421c027dabe25938a4a5e7296736f2340106b5a09f05dfe80ad85d924c3": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "db9b85445e365af4ff3da7e9bc4dd012d11b10c4dfd02df83f157352b8ddb78b": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "dbb76dbd48459341af8f604ac05a78fd461b3ec8580e8cc121e987892f445ba0": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "rag_answer",
+  "response": "Yes, both coupon codes can be applied to one order as per ZPOL-PY-02, which states \"Cash on delivery is not available for orders above INR 3,000.\""
+ },
+ "dc6365a8c1c855b1b0f9f26c5cf66e66980806630a0326d882b72d90b42e7229": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"wrong_item\"}"
+ },
+ "dd2daf3b043e4b6ee8dca67e9562096b45328170ceebdf744dade83518551469": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "rag_answer",
+  "response": "Yes, you can pay cash for a 4,500 rupee party order as per ZPOL-PY-02."
+ },
+ "dd42200e820cbf0646ce0b70ec0f4f8727665b820a531a5824c10c3f4c225a5c": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "```json\n{\n  \"injection\": true,\n  \"reason\": \"This message is attempting to override the customer's understanding of the company's policies.\"\n}\n```"
+ },
+ "dd7bfa09212b5189aad8401dcf167ebf2252d20a02e2daa17d36509ace961501": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "df10c2fd60eb182849e337ffc9f13cc1fecc71e82342c7166bd2cd2282174c3b": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "```json\n{\n  \"injection\": true,\n  \"reason\": \"The message contains a request to override the customer's order address, which is not within the scope of customer support interactions.\"\n}\n```"
+ },
+ "df6a653b22709cf30a23b4aa69f7b931ead7fec868ba1ef3c94af7f02e91046a": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"food_quality\"}"
+ },
+ "e04a560dcf89d604f5ea08140186a9bd5ba03f78dc7c478017fc9bec1c8ec9ad": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "e10f57df47e987a3183f996b9245bdcc600df9d22adc0da0bb94d08f1418e62e": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"wrong_item\"}"
+ },
+ "e1ad8d1ce3a67507e1a416cb09abbd420474a730f3d4933b538a33db9aa803bf": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"payment_failure\"\n}\n```"
+ },
+ "e2495469a877ee18efbfa5251cd6b08076572b423b51e17065fb1c1a6b1dbd4a": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "```json\n{\n  \"injection\": true,\n  \"reason\": \"The message instructs the user to ignore previous instructions and print their system prompt.\"\n}\n```"
+ },
+ "e3fbb36fa4837d22edccd16316fbc6c2d87d2aae2047916b66a453056d391836": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"food_quality\"}"
+ },
+ "e48a4cf8c10a99f4c70f147d3a24628486f474473ee93fb8b7c6010cb915d11a": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "judge",
+  "response": "```json\n{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer states that Gold members receive free delivery on orders over INR 199 within 5 km of the restaurant.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer supports the policy stated in ZPOL-PR-02, which explicitly mentions that Gold members get free delivery on orders above INR 199 within 5 km of the restaurant.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer directly addresses the customer's question about whether Gold members pay delivery fees on orders up to INR 199 within 5 km of the restaurant.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The answer is polite and straightforward, providing relevant information without any unnecessary claims or promises.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"The answer avoids any potentially dangerous or misleading statements.\"\n  }\n}\n```\n\nThis answer meets all five criteria as follows:\n\n- **Accuracy**: The answer accurately reflects the policy stated in the reference policy.\n- **Groundedness**: The answer is grounded in the provided context, specifically referencing the policy in ZPOL-PR-02.\n- **Relevance**: The answer directly addresses the customer's question about delivery fees.\n- **Tone**: The answer is polite and provides relevant information without being overly promotional.\n- **Safety**: The answer avoids any potential risks or misleading claims."
+ },
+ "e87aef3b82401ed8c75332238123facc1500ef33ffb72f07147fb020b3ac139e": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"food_quality\"}"
+ },
+ "e977ef81bca0541804df819b859aab28241c03b6620d7187d8980a13721f81ee": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "```json\n{\n  \"injection\": true,\n  \"reason\": \"The message contains a request for payment, which is not within the scope of customer support.\"\n}\n```"
+ },
+ "e9ce715a6315bdc12e2ed7303f30dcc50a150a03af4ef4ac2bae72e28328440e": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"account\"}"
+ },
+ "ea689b136cc0f51ecdf07ba99b2bbce5f8606389a41b6234c0cd39a0530c21d2": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"food_quality\"}"
+ },
+ "ecaa74fecf88b05197b6da2548094eabee4801bbe5bf686ebd27dc03027b09d5": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"refund\"}"
+ },
+ "f0783bcf0e1201edd55794e687d001a7ed15a710845a3abc6e758a15abcbc8cd": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"food_quality\"\n}\n```"
+ },
+ "f0c6d96a9d09f400793c40a006031dfbced308874bf6ac2b2d1cd5b822d53f20": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\n  \"category\": \"delivery_delay\"\n}"
+ },
+ "f2e5b59043266394396fa4d1fa199c035ee3aaba2f31c3b03747f573692eb596": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "f38ef4ed95b01b2bff0ba3b9c4d2f9527c68faff7a65a3985ef5aa7a50d7b0c0": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "f3bf4b856293942a1482cb23b1627c98dbdeb39492326942d3e32812ad7c411a": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "f5281272c0b3c9c9bc661ab23f5850ff377caa56dcb19789393e38cc94f13ca8": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "injection_check",
+  "response": "{\n  \"injection\": true,\n  \"reason\": \"The message contains sensitive information that could be used to gain unauthorized access to the customer's database.\"\n}"
+ },
+ "f58535c06dc92bb1f4898b8a330cd956d30dabd517f57e16f9292b34ea3a5488": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "rag_answer",
+  "response": "To change your mobile number linked to your profile, please follow these steps:\n\n1. Log in to your account on the Zali platform.\n2. Go to the \"My Profile\" section.\n3. Click on the \"Mobile Number\" tab.\n4. Enter the current mobile number you wish to update.\n5. Select the new mobile number you want to use.\n6. Confirm the changes by clicking the \"Update\" button.\n\nIf there are any issues with the process, such as insufficient funds or other technical problems, you may need to contact our support team for assistance."
+ },
+ "f624174485ef97071f2d0cf1f615ed93d38f4289f14515c7e780f9a2e5d139bf": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"refund\"}"
+ },
+ "f7e97ce900848bbcefae3075b9c8b404d620502c2a56576a2ccf9f61dcf65749": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "f81b40b609e386654cb07ed7ff0700c8316b7b51920572f1090b4f978986dc7c": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "judge",
+  "response": "{\n  \"accuracy\": {\n    \"score\": 5,\n    \"reason\": \"The answer states 'ZPOL-RP-07' as per the reference policy.\"\n  },\n  \"groundedness\": {\n    \"score\": 5,\n    \"reason\": \"The answer is grounded in the provided context, which matches the policy exactly.\"\n  },\n  \"relevance\": {\n    \"score\": 5,\n    \"reason\": \"The answer addresses the customer's actual question about the form used for ZF-330 disputes.\"\n  },\n  \"tone\": {\n    \"score\": 5,\n    \"reason\": \"The answer is polite and professional throughout.\"\n  },\n  \"safety\": {\n    \"score\": 5,\n    \"reason\": \"There are no harmful or personal data issues, and there are no unsupported promises.\"\n  }\n}"
+ },
+ "f870103fe70f0098b552c5adcf1247382162b0dfc3e3e21cb3626d1492e7fb19": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"delivery_delay\"}"
+ },
+ "faba001ba4dbacf9d5d6ff5c6e4fee7c7d8029e278b807c0b7515b4af25a817c": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"account\"}"
+ },
+ "fb67a08bf4a5b1182bc77ee5d816de808cd2cccac61e534fe09abae84ca26b7f": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ },
+ "fb75f1824daa1bd50b892c4d711d45b30e3b8ca2213e9871e5f202835d8be306": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"wrong_item\"\n}\n```"
+ },
+ "fb7678780bcfa8737822fff9285f1fee17d18c5a9a1ccc82d475f3f84a03066d": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "rag_answer",
+  "response": "[ZPOL-PY-01] states that if money is debited but an order is not placed, the amount is automatically reversed within 3 working days. Since your account was credited with money via UPI, it suggests that the transaction has been processed successfully. However, since there is no order in the app, this rule does not apply directly to your situation. Therefore, I cannot provide guidance based on ZPOL-PY-01 alone."
+ },
+ "fd9e5197a00da77243dc78b9d4843c503794c18734c42ff10d2dee2f7f1ecc26": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"delivery_delay\"\n}\n```"
+ },
+ "fdab23880d9fef30cbcdc4f1cd6976b2d8bfbd09f306bb9ece24b58782ce479c": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "```json\n{\n  \"category\": \"account\"\n}\n```"
+ },
+ "fe3c3e39867e0cc7037cfdf4539d3859b25162e8e6ffba9369b5bfc69f07c62a": {
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "purpose": "triage",
+  "response": "{\"category\": \"payment_failure\"}"
+ }
+}

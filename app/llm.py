@@ -1,10 +1,16 @@
 """Language-model access for the support assistant.
 
+Two interchangeable backends, chosen with the LLM_BACKEND environment variable:
+  - "groq" (default): the Groq chat-completions API serving an open-weight Qwen model at
+    temperature 0; needs GROQ_API_KEY in the environment or in a local, git-ignored .env.
+  - "local": Qwen 2.5 (0.5B instruct) run on CPU through Hugging Face transformers with
+    greedy decoding (do_sample=False); free, no key, downloaded once (~1 GB) on first use.
+
 Order of resolution for every call:
-  1. the committed response cache (experiments/llm_responses.json), so anyone can re-run
-     the evaluation and get identical numbers without an API key;
-  2. the Groq chat-completions API (open-weight Qwen model, temperature 0), when a
-     GROQ_API_KEY is available in the environment or in a local, git-ignored .env file;
+  1. the backend's response cache (experiments/llm_responses.json for Groq,
+     experiments/llm_responses_local.json for the local model), so a re-run reproduces
+     the same outputs without a key or a model download;
+  2. a live call to the selected backend (switched off with LLM_MODE=offline);
   3. otherwise None, and each caller falls back to its deterministic stub.
 
 The API key is read from the environment only; it is never written to disk or logs.
@@ -13,18 +19,31 @@ import hashlib
 import json
 import os
 import time
+from functools import lru_cache
 from pathlib import Path
 
 import httpx
 
+BACKEND = os.environ.get("LLM_BACKEND", "groq").lower()
+if BACKEND not in ("groq", "local"):
+    raise ValueError(f"LLM_BACKEND must be 'groq' or 'local', not {BACKEND!r}")
+
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-MODEL = os.environ.get("GROQ_MODEL", "qwen/qwen3.8-27b")
-MODEL_OPTIONS = {"reasoning_effort": "none"}      # answer directly, no hidden reasoning tokens
-CACHE_PATH = Path("experiments/llm_responses.json")
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "qwen/qwen3.8-27b")
+LOCAL_MODEL = os.environ.get("LOCAL_MODEL", "Qwen/Qwen2.5-0.5B-Instruct")
+
+if BACKEND == "local":
+    MODEL = LOCAL_MODEL
+    MODEL_OPTIONS = {"do_sample": False}           # greedy decoding
+    CACHE_PATH = Path("experiments/llm_responses_local.json")
+else:
+    MODEL = GROQ_MODEL
+    MODEL_OPTIONS = {"reasoning_effort": "none"}   # answer directly, no hidden reasoning tokens
+    CACHE_PATH = Path("experiments/llm_responses.json")
 SEED = 42
 
 _cache = None
-usage = {"cache": 0, "groq": 0, "unavailable": 0}
+usage = {"cache": 0, "groq": 0, "local": 0, "unavailable": 0}
 
 
 def _load_dotenv(path=".env"):
@@ -45,12 +64,16 @@ def _api_key():
 
 
 def live_calls_enabled():
-    """Live calls need a key and are switched off with LLM_MODE=offline."""
-    return os.environ.get("LLM_MODE", "auto") != "offline" and _api_key() is not None
+    """Live calls are switched off with LLM_MODE=offline; the Groq backend also needs a key."""
+    if os.environ.get("LLM_MODE", "auto") == "offline":
+        return False
+    return BACKEND == "local" or _api_key() is not None
 
 
 def backend_name():
-    return f"Groq {MODEL}" if live_calls_enabled() else "response cache / deterministic stub"
+    if not live_calls_enabled():
+        return "response cache / deterministic stub"
+    return f"local {MODEL} (transformers, CPU)" if BACKEND == "local" else f"Groq {MODEL}"
 
 
 def _load_cache():
@@ -93,6 +116,29 @@ def _call_groq(messages, max_tokens, retries=10):
     raise RuntimeError("Groq API did not respond after retries")
 
 
+@lru_cache(maxsize=1)
+def _local_model():
+    """Load the local model once; transformers downloads it on first use only."""
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    tokenizer = AutoTokenizer.from_pretrained(LOCAL_MODEL)
+    model = AutoModelForCausalLM.from_pretrained(LOCAL_MODEL, dtype="auto")
+    model.eval()
+    return tokenizer, model
+
+
+def _call_local(messages, max_tokens):
+    """Greedy decoding with the chat template; returns only the newly generated text."""
+    import torch
+    tokenizer, model = _local_model()
+    inputs = tokenizer.apply_chat_template(messages, add_generation_prompt=True, return_dict=True,
+                                           return_tensors="pt")
+    with torch.no_grad():
+        output = model.generate(**inputs, max_new_tokens=max_tokens, do_sample=False,
+                                pad_token_id=tokenizer.eos_token_id)
+    new_tokens = output[0, inputs["input_ids"].shape[1]:]
+    return tokenizer.decode(new_tokens, skip_special_tokens=True)
+
+
 def complete(messages, purpose, max_tokens=200):
     """Return the model's reply for a list of chat messages, or None if no backend is available."""
     cache = _load_cache()
@@ -103,10 +149,10 @@ def complete(messages, purpose, max_tokens=200):
     if not live_calls_enabled():
         usage["unavailable"] += 1
         return None
-    text = _call_groq(messages, max_tokens)
+    text = _call_local(messages, max_tokens) if BACKEND == "local" else _call_groq(messages, max_tokens)
     cache[key] = {"purpose": purpose, "model": MODEL, "response": text}
     _save_cache()
-    usage["groq"] += 1
+    usage[BACKEND] += 1
     return text
 
 
