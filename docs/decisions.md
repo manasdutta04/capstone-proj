@@ -18,11 +18,11 @@
 - **Decision.** Serve the default logistic regression, the top approach by the stated criterion (mean CV PR-AUC).
 - **Consequence.** The served model is small (3.4 KB), explainable coefficient by coefficient, and needs no PyTorch at serving time; the network (test PR-AUC 0.270 against 0.328, and more expensive per 1,000 orders) is kept only as a documented experiment.
 
-## DR-4: Use a hosted open-weight model through Groq, with a committed response cache
+## DR-4: Default to a hosted open-weight model through Groq, keep a free local model as an alternative
 
 - **Context.** The support assistant needs a language model for triage, answers, the injection check and the judge. A small local model was possible, but a hosted open-weight model gives better answers; the project must still be reproducible by someone without an API key.
-- **Decision.** Use `qwen/qwen3.8-27b` through the Groq API at temperature 0, read the key from a git-ignored `.env`, and store every response in `experiments/llm_responses.json`. Without key or cache, deterministic stubs with the same signatures take over.
-- **Consequence.** Every reported number reproduces offline from the cache. New questions to the live API need a key (or fall back to the stub), and the cache must be regenerated if a prompt changes.
+- **Decision.** By default, use `qwen/qwen3.8-27b` through the Groq API at temperature 0, reading the key from a git-ignored `.env`. Also support the free path the brief describes: `LLM_BACKEND=local` runs `Qwen/Qwen2.5-0.5B-Instruct` on CPU with transformers and greedy decoding. Each backend stores its responses in its own cache file, and without a live backend or a cached response, deterministic stubs with the same signatures take over.
+- **Consequence.** Every reported number reproduces offline from the caches, for both backends. The local model needs no key but is weaker: its zero-shot triage accuracy is 0.57 against 1.00 for the hosted model, and its injection classifier is far less precise (see `reports/partD_support_assistant_local.md`), so the hosted model stays the default. Caches must be regenerated whenever a prompt changes.
 
 ## DR-5: Refuse below a dense-similarity threshold of 0.30
 
@@ -41,4 +41,4 @@
 | Assistant answers with an unrelated or invented policy | Medium | Medium | Similarity threshold, grounded prompt with citations, LLM judge and component-wise failure table | ML engineer |
 | Personal data leaks into logs or answers | Low | High | No identifiers or request bodies in logs; output guard masks emails, phones and card numbers | Data protection officer |
 | A tampered model file executes code when loaded | Low | High | Load only files produced by the training scripts; SHA-256 hashes recorded in the reports and model cards | ML engineer |
-| Groq API unavailable or its model retired | Medium | Medium | Response cache and stubs keep the system working; model name configurable via `GROQ_MODEL` | ML engineer |
+| Groq API unavailable or its model retired | Medium | Medium | Switch to the local model with `LLM_BACKEND=local`; response caches and stubs keep the system working; model name configurable via `GROQ_MODEL` | ML engineer |
